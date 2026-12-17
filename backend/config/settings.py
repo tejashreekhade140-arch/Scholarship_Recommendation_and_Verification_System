@@ -45,6 +45,7 @@ INSTALLED_APPS = [
     'scholarships',
     'recommendations',
     'reminders',
+    'scholarship_importer',
 ]
 
 # --------------------------------------------------

@@ -1,11 +1,12 @@
+
 from django.contrib.auth import authenticate
 from django.contrib.auth.password_validation import validate_password
 from rest_framework import serializers
-from .models import User
+from .models import User, StudentProfile
 
 
 class UserSerializer(serializers.ModelSerializer):
-    """Serializer for returning safe user details (never exposes password_hash)."""
+    """Serializer for returning safe user details."""
 
     has_profile = serializers.SerializerMethodField()
 
@@ -27,6 +28,7 @@ class RegisterSerializer(serializers.ModelSerializer):
         validators=[validate_password],
         style={'input_type': 'password'}
     )
+
     confirm_password = serializers.CharField(
         write_only=True,
         required=True,
@@ -40,23 +42,32 @@ class RegisterSerializer(serializers.ModelSerializer):
 
     def validate_email(self, value):
         normalized = value.strip().lower()
+
         if User.objects.filter(email=normalized).exists():
-            raise serializers.ValidationError('A user with this email already exists.')
+            raise serializers.ValidationError(
+                'A user with this email already exists.'
+            )
+
         return normalized
 
     def validate(self, attrs):
         if attrs['password'] != attrs['confirm_password']:
-            raise serializers.ValidationError({'confirm_password': 'Passwords do not match.'})
+            raise serializers.ValidationError({
+                'confirm_password': 'Passwords do not match.'
+            })
+
         return attrs
 
     def create(self, validated_data):
         validated_data.pop('confirm_password')
+
         user = User.objects.create_user(
             email=validated_data['email'],
             name=validated_data['name'].strip(),
             password=validated_data['password'],
             role=User.RoleChoices.STUDENT
         )
+
         return user
 
 
@@ -70,11 +81,43 @@ class LoginSerializer(serializers.Serializer):
         email = attrs.get('email', '').strip().lower()
         password = attrs.get('password', '')
 
-        user = authenticate(request=self.context.get('request'), email=email, password=password)
+        user = authenticate(
+            request=self.context.get('request'),
+            email=email,
+            password=password
+        )
+
         if not user:
-            raise serializers.ValidationError('Invalid email or password.')
+            raise serializers.ValidationError(
+                'Invalid email or password.'
+            )
+
         if not user.is_active:
-            raise serializers.ValidationError('This account is inactive. Please contact support.')
+            raise serializers.ValidationError(
+                'This account is inactive. Please contact support.'
+            )
 
         attrs['user'] = user
         return attrs
+
+
+class StudentProfileSerializer(serializers.ModelSerializer):
+    """Serializer for creating, viewing and updating student profiles."""
+
+    user = serializers.PrimaryKeyRelatedField(read_only=True)
+
+    class Meta:
+        model = StudentProfile
+        fields = [
+            'student_id',
+            'user',
+            'dob',
+            'course',
+            'specialization',
+            'category',
+            'family_income',
+            'domicile_state',
+            'academic_score'
+        ]
+
+        read_only_fields = ['student_id', 'user']

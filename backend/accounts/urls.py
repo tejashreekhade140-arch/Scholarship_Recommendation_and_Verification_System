@@ -1,4 +1,3 @@
-
 from django.urls import path
 from rest_framework_simplejwt.views import TokenRefreshView
 
@@ -7,7 +6,10 @@ from .views import (
     LoginView,
     LogoutView,
     CurrentUserView,
-    StudentProfileView
+    StudentProfileView,
+    ForgotPasswordView,
+    VerifyOTPView,
+    ResetPasswordView
 )
 
 urlpatterns = [
@@ -20,4 +22,9 @@ urlpatterns = [
 
     # Student Profile API
     path('student-profile/', StudentProfileView.as_view(), name='student-profile'),
+
+    # Password Reset APIs
+    path('forgot-password/', ForgotPasswordView.as_view(), name='forgot-password'),
+    path('verify-otp/', VerifyOTPView.as_view(), name='verify-otp'),
+    path('reset-password/', ResetPasswordView.as_view(), name='reset-password'),
 ]

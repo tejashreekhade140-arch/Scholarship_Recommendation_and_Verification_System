@@ -121,3 +121,46 @@ class StudentProfileSerializer(serializers.ModelSerializer):
         ]
 
         read_only_fields = ['student_id', 'user']
+        
+class ForgotPasswordSerializer(serializers.Serializer):
+    email = serializers.EmailField(required=True)
+
+    def validate_email(self, value):
+        return value.strip().lower()
+
+
+class VerifyOTPSerializer(ForgotPasswordSerializer):
+    otp = serializers.RegexField(
+        regex=r'\A[0-9]{6}\Z',
+        required=True,
+        write_only=True
+    )
+
+
+class ResetPasswordSerializer(ForgotPasswordSerializer):
+    reset_token = serializers.CharField(
+        required=True,
+        write_only=True,
+        max_length=128
+    )
+
+    new_password = serializers.CharField(
+        required=True,
+        write_only=True,
+        trim_whitespace=False,
+        validators=[validate_password]
+    )
+
+    confirm_password = serializers.CharField(
+        required=True,
+        write_only=True,
+        trim_whitespace=False
+    )
+
+    def validate(self, attrs):
+        if attrs['new_password'] != attrs['confirm_password']:
+            raise serializers.ValidationError({
+                'confirm_password': 'Passwords do not match.'
+            })
+
+        return attrs

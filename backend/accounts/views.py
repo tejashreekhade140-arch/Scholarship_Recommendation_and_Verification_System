@@ -13,7 +13,19 @@ from .serializers import (
     UserSerializer,
     StudentProfileSerializer
 )
+from django.core.exceptions import ValidationError as DjangoValidationError
 
+from .services import (
+    send_password_reset_otp,
+    verify_password_reset_otp,
+    reset_user_password
+)
+
+from .serializers import (
+    ForgotPasswordSerializer,
+    VerifyOTPSerializer,
+    ResetPasswordSerializer
+)
 
 def get_tokens_for_user(user):
     refresh = RefreshToken.for_user(user)
@@ -176,3 +188,90 @@ class StudentProfileView(APIView):
             )
 
         return Response(serializer.errors, status=status.HTTP_400_BAD_REQUEST)
+class ForgotPasswordView(APIView):
+
+    permission_classes = [AllowAny]
+    authentication_classes = []
+
+    def post(self, request):
+        serializer = ForgotPasswordSerializer(data=request.data)
+        serializer.is_valid(raise_exception=True)
+
+        email = serializer.validated_data['email']
+
+        send_password_reset_otp(email)
+
+        return Response(
+            {
+                'message': 'If the email is registered and eligible, an OTP will be sent.'
+            },
+            status=status.HTTP_200_OK
+        )
+
+
+class VerifyOTPView(APIView):
+
+    permission_classes = [AllowAny]
+    authentication_classes = []
+
+    def post(self, request):
+        serializer = VerifyOTPSerializer(data=request.data)
+        serializer.is_valid(raise_exception=True)
+
+        email = serializer.validated_data['email']
+        otp = serializer.validated_data['otp']
+
+        reset_token = verify_password_reset_otp(email, otp)
+
+        if not reset_token:
+            return Response(
+                {'error': 'Invalid or expired OTP.'},
+                status=status.HTTP_400_BAD_REQUEST
+            )
+
+        return Response(
+            {
+                'message': 'OTP verified successfully.',
+                'reset_token': reset_token
+            },
+            status=status.HTTP_200_OK,
+            headers={'Cache-Control': 'no-store'}
+        )
+
+
+class ResetPasswordView(APIView):
+
+    permission_classes = [AllowAny]
+    authentication_classes = []
+
+    def post(self, request):
+        serializer = ResetPasswordSerializer(data=request.data)
+        serializer.is_valid(raise_exception=True)
+
+        email = serializer.validated_data['email']
+        reset_token = serializer.validated_data['reset_token']
+        new_password = serializer.validated_data['new_password']
+
+        try:
+            success = reset_user_password(
+                email,
+                reset_token,
+                new_password
+            )
+
+        except DjangoValidationError as error:
+            return Response(
+                {'new_password': error.messages},
+                status=status.HTTP_400_BAD_REQUEST
+            )
+
+        if not success:
+            return Response(
+                {'error': 'Invalid or expired reset token.'},
+                status=status.HTTP_400_BAD_REQUEST
+            )
+
+        return Response(
+            {'message': 'Password reset successfully.'},
+            status=status.HTTP_200_OK
+        )

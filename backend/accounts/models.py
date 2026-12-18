@@ -105,3 +105,60 @@ class StudentProfile(models.Model):
 
     def __str__(self):
         return f"{self.user.name} - {self.course} ({self.category})"
+
+class PasswordResetOTP(models.Model):
+
+    user = models.OneToOneField(
+        User,
+        on_delete=models.CASCADE,
+        db_column='user_id',
+        related_name='password_reset_otp'
+    )
+
+    otp_hash = models.CharField(
+        max_length=128,
+        blank=True,
+        default=''
+    )
+
+    otp_expiry = models.DateTimeField(
+        null=True,
+        blank=True
+    )
+
+    is_used = models.BooleanField(default=True)
+
+    failed_attempts = models.PositiveSmallIntegerField(
+        default=0
+    )
+
+    attempt_window_started_at = models.DateTimeField(
+        null=True,
+        blank=True
+    )
+
+    last_sent_at = models.DateTimeField(
+        null=True,
+        blank=True
+    )
+
+    send_count = models.PositiveSmallIntegerField(
+        default=0
+    )
+
+    send_window_started_at = models.DateTimeField(
+        null=True,
+        blank=True
+    )
+
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    updated_at = models.DateTimeField(auto_now=True)
+
+    class Meta:
+        db_table = 'PASSWORD_RESET_OTP'
+        verbose_name = 'Password Reset OTP'
+        verbose_name_plural = 'Password Reset OTPs'
+
+    def __str__(self):
+        return f'Password Reset OTP - User {self.user_id}'

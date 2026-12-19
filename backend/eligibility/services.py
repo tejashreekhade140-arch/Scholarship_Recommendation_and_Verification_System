@@ -35,11 +35,17 @@ def evaluate_eligibility(student, scholarship):
     # 3. Category
     categories = [
         normalize(category)
-        for category in re.split(r'[,;/|]', scholarship.applicable_category or '')
+        for category in re.split(
+            r'[,;/|]',
+            scholarship.applicable_category or ''
+        )
     ]
 
     if not scholarship.applicable_category:
-        add_check('category', 'review', 'Category requirement is missing.')
+        add_check(
+            'category', 'review',
+            'Category requirement is missing.'
+        )
 
     elif (
         normalize(student.category) in categories
@@ -50,16 +56,25 @@ def evaluate_eligibility(student, scholarship):
         add_check('category', 'pass', 'Student category matches.')
 
     else:
-        add_check('category', 'fail', 'Student category does not match.')
+        add_check(
+            'category', 'fail',
+            'Student category does not match.'
+        )
 
     # 4. Course
     courses = [
         normalize(course)
-        for course in re.split(r'[,;/|]', scholarship.eligible_course or '')
+        for course in re.split(
+            r'[,;/|]',
+            scholarship.eligible_course or ''
+        )
     ]
 
     if not scholarship.eligible_course:
-        add_check('course', 'review', 'Course requirement is not specified.')
+        add_check(
+            'course', 'review',
+            'Course requirement is not specified.'
+        )
 
     elif (
         normalize(student.course) in courses
@@ -70,20 +85,32 @@ def evaluate_eligibility(student, scholarship):
         add_check('course', 'pass', 'Student course matches.')
 
     else:
-        add_check('course', 'fail', 'Student course does not match.')
+        add_check(
+            'course', 'fail',
+            'Student course does not match.'
+        )
 
     # 5. Family income
     if scholarship.income_limit is None:
-        add_check('income', 'review', 'Income limit is not specified.')
+        add_check(
+            'income', 'review',
+            'Income limit is not specified.'
+        )
 
     elif student.family_income < 0:
         add_check('income', 'review', 'Student income is invalid.')
 
     elif student.family_income <= scholarship.income_limit:
-        add_check('income', 'pass', 'Family income is within the limit.')
+        add_check(
+            'income', 'pass',
+            'Family income is within the limit.'
+        )
 
     else:
-        add_check('income', 'fail', 'Family income exceeds the limit.')
+        add_check(
+            'income', 'fail',
+            'Family income exceeds the limit.'
+        )
 
     # 6. Academic requirements
     requirement = normalize(scholarship.academic_requirement)
@@ -101,7 +128,11 @@ def evaluate_eligibility(student, scholarship):
         )
 
     elif not 0 <= student.academic_score <= 100:
-        add_check('academic_score', 'review', 'Academic score is invalid.')
+        add_check(
+            'academic_score',
+            'review',
+            'Academic score is invalid.'
+        )
 
     else:
         minimum_score = Decimal(match.group(1))
@@ -129,12 +160,59 @@ def evaluate_eligibility(student, scholarship):
 
     # 7. Additional criteria
     for criterion in scholarship.criteria.all():
+
+        criteria_type = normalize(criterion.criteria_type)
+        operator = criterion.comparison_operator.strip()
+
+        actual = None
+        expected = None
+
+        if criteria_type == 'course':
+            actual = student.course
+            expected = criterion.course
+
+        elif criteria_type == 'state':
+            actual = student.domicile_state
+            expected = criterion.state
+
+        if (
+            criteria_type not in ['course', 'state']
+            or operator not in ['==', '!=']
+            or not normalize(actual)
+            or not normalize(expected)
+        ):
+            result = 'review'
+            reason = (
+                'Additional eligibility criterion needs manual review.'
+            )
+
+        else:
+            matches = normalize(actual) == normalize(expected)
+
+            passed = (
+                matches if operator == '==' else not matches
+            )
+
+            result = 'pass' if passed else 'fail'
+
+            reason = (
+                f"Student value '{actual}' "
+                f"{'satisfies' if passed else 'does not satisfy'} "
+                f"the condition {operator} '{expected}'."
+            )
+
         add_check(
             criterion.criteria_name,
-            'review',
-            'Additional eligibility criterion needs manual review.',
+            result,
+            reason,
             mandatory=criterion.is_mandatory
         )
+
+        checks[-1].update({
+            'criteria_id': criterion.criteria_id,
+            'actual_value': actual,
+            'expected_value': expected
+        })
 
     # 8. Final eligibility result
     mandatory_checks = [

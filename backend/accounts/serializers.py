@@ -121,6 +121,22 @@ class StudentProfileSerializer(serializers.ModelSerializer):
         ]
 
         read_only_fields = ['student_id', 'user']
+
+    def validate_academic_score(self, value):
+        if not 0 <= value <= 100:
+            raise serializers.ValidationError(
+                'Academic score must be between 0 and 100.'
+            )
+
+        return value
+
+    def validate_family_income(self, value):
+        if value < 0:
+            raise serializers.ValidationError(
+                'Family income cannot be negative.'
+            )
+
+        return value
         
 class ForgotPasswordSerializer(serializers.Serializer):
     email = serializers.EmailField(required=True)

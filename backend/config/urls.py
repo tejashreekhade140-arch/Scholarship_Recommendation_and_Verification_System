@@ -1,4 +1,3 @@
-
 from django.contrib import admin
 from django.http import JsonResponse
 from django.urls import path, include
@@ -12,6 +11,7 @@ def api_root(request):
             'admin': '/admin/',
             'auth': '/api/auth/',
             'scholarships': '/api/scholarships/',
+            'eligibility': '/api/eligibility/<scholarship_id>/',
         }
     })
 
@@ -21,4 +21,5 @@ urlpatterns = [
     path('admin/', admin.site.urls),
     path('api/auth/', include('accounts.urls')),
     path('api/scholarships/', include('scholarships.urls')),
+    path('api/eligibility/', include('eligibility.urls')),
 ]

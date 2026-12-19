@@ -12,6 +12,7 @@ def api_root(request):
             'auth': '/api/auth/',
             'scholarships': '/api/scholarships/',
             'eligibility': '/api/eligibility/<scholarship_id>/',
+            'recommendations': '/api/recommendations/',
         }
     })
 
@@ -22,4 +23,5 @@ urlpatterns = [
     path('api/auth/', include('accounts.urls')),
     path('api/scholarships/', include('scholarships.urls')),
     path('api/eligibility/', include('eligibility.urls')),
+    path('api/recommendations/', include('recommendations.urls')),
 ]

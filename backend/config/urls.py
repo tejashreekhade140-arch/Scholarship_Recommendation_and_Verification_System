@@ -24,4 +24,5 @@ urlpatterns = [
     path('api/scholarships/', include('scholarships.urls')),
     path('api/eligibility/', include('eligibility.urls')),
     path('api/recommendations/', include('recommendations.urls')),
+    path('api/reminders/', include('reminders.urls')),
 ]

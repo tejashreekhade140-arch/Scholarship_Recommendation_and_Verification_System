@@ -2,10 +2,12 @@ from decimal import Decimal, ROUND_HALF_UP
 
 from django.utils import timezone
 from django.db import transaction
+
 from accounts.models import StudentProfile
-from .models import Recommendation
 from scholarships.models import Scholarship
 from eligibility.services import evaluate_eligibility
+
+from .models import Recommendation
 
 
 def calculate_match_score(checks):
@@ -27,6 +29,13 @@ def calculate_match_score(checks):
 
 
 def generate_recommendations(student):
+
+    saved_ids = set(
+        Recommendation.objects.filter(
+            student=student,
+            recommend_status='Saved'
+        ).values_list('scholarship_id', flat=True)
+    )
 
     scholarships = Scholarship.objects.filter(
         scholarship_status__iexact='Active',
@@ -69,7 +78,8 @@ def generate_recommendations(student):
             'match_score': calculate_match_score(
                 result['checks']
             ),
-            'checks': result['checks']
+            'checks': result['checks'],
+            'is_saved': scholarship.pk in saved_ids
         }
 
         if result['status'] == 'eligible':
@@ -97,6 +107,7 @@ def generate_recommendations(student):
         'recommendations': recommendations,
         'needs_review': needs_review
     }
+
 
 @transaction.atomic
 def save_recommendations(student):
@@ -128,13 +139,19 @@ def save_recommendations(student):
                 f"{item['verification_status']}."
             )
 
+            final_status = (
+                'Saved'
+                if item['is_saved']
+                else recommendation_status
+            )
+
             record, created = Recommendation.objects.update_or_create(
                 student=student,
                 scholarship_id=item['scholarship_id'],
                 defaults={
                     'match_score': item['match_score'],
                     'ranking': item.get('ranking'),
-                    'recommend_status': recommendation_status,
+                    'recommend_status': final_status,
                     'explaination': explanation,
                     'recommended_at': timezone.now()
                 }
@@ -144,11 +161,25 @@ def save_recommendations(student):
 
             item['recommend_id'] = record.recommend_id
 
-    # Deactivate recommendations that no longer match
-    Recommendation.objects.filter(
+    # Identify outdated recommendations
+    outdated = Recommendation.objects.filter(
         student=student
     ).exclude(
         scholarship_id__in=current_ids
+    )
+
+    # Preserve manually saved scholarships
+    outdated.filter(
+        recommend_status='Saved'
+    ).update(
+        ranking=None,
+        match_score=None,
+        explaination='No longer matches current eligibility requirements.'
+    )
+
+    # Deactivate other outdated recommendations
+    outdated.exclude(
+        recommend_status='Saved'
     ).update(
         recommend_status='Not Recommended',
         ranking=None,

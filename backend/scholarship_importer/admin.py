@@ -1,8 +1,8 @@
-
 from django.contrib import admin, messages
 from django.core.exceptions import ValidationError
 
 from .models import PendingScholarship
+
 from .services import (
     approve_pending_scholarship,
     reject_pending_scholarship
@@ -35,9 +35,9 @@ class PendingScholarshipAdmin(admin.ModelAdmin):
         'source_url',
         'scholarship_name',
         'provider_name',
-        'deadline',
         'raw_data',
         'collected_at',
+        'review_status',
         'reviewed_by',
         'reviewed_at',
         'approved_scholarship',
@@ -56,6 +56,7 @@ class PendingScholarshipAdmin(admin.ModelAdmin):
                 'collected_at',
             )
         }),
+
         ('Collected Scholarship Information', {
             'fields': (
                 'scholarship_name',
@@ -64,6 +65,7 @@ class PendingScholarshipAdmin(admin.ModelAdmin):
                 'raw_data',
             )
         }),
+
         ('Admin Review', {
             'fields': (
                 'description',
@@ -84,6 +86,22 @@ class PendingScholarshipAdmin(admin.ModelAdmin):
 
     ordering = ('-collected_at',)
 
+    def get_readonly_fields(self, request, obj=None):
+
+        if (
+            obj
+            and obj.review_status
+            != PendingScholarship.ReviewStatus.PENDING
+        ):
+
+            return tuple(
+                field.name
+                for field in self.model._meta.fields
+                if not field.primary_key
+            )
+
+        return super().get_readonly_fields(request, obj)
+
     @admin.action(description="Approve selected scholarships")
     def approve_selected_scholarships(self, request, queryset):
 
@@ -91,15 +109,23 @@ class PendingScholarshipAdmin(admin.ModelAdmin):
         error_count = 0
 
         for pending in queryset:
+
             try:
+
                 approve_pending_scholarship(
                     pending.pending_id,
                     request.user
                 )
+
                 approved_count += 1
 
-            except (ValidationError, PendingScholarship.DoesNotExist) as error:
+            except (
+                ValidationError,
+                PendingScholarship.DoesNotExist
+            ) as error:
+
                 error_count += 1
+
                 self.message_user(
                     request,
                     f"{pending.scholarship_name}: {error}",
@@ -107,6 +133,7 @@ class PendingScholarshipAdmin(admin.ModelAdmin):
                 )
 
         if approved_count:
+
             self.message_user(
                 request,
                 f"{approved_count} scholarship(s) approved successfully.",
@@ -114,6 +141,7 @@ class PendingScholarshipAdmin(admin.ModelAdmin):
             )
 
         if error_count:
+
             self.message_user(
                 request,
                 f"{error_count} scholarship(s) could not be approved.",
@@ -127,15 +155,23 @@ class PendingScholarshipAdmin(admin.ModelAdmin):
         error_count = 0
 
         for pending in queryset:
+
             try:
+
                 reject_pending_scholarship(
                     pending.pending_id,
                     request.user
                 )
+
                 rejected_count += 1
 
-            except (ValidationError, PendingScholarship.DoesNotExist) as error:
+            except (
+                ValidationError,
+                PendingScholarship.DoesNotExist
+            ) as error:
+
                 error_count += 1
+
                 self.message_user(
                     request,
                     f"{pending.scholarship_name}: {error}",
@@ -143,6 +179,7 @@ class PendingScholarshipAdmin(admin.ModelAdmin):
                 )
 
         if rejected_count:
+
             self.message_user(
                 request,
                 f"{rejected_count} scholarship(s) rejected successfully.",
@@ -150,6 +187,7 @@ class PendingScholarshipAdmin(admin.ModelAdmin):
             )
 
         if error_count:
+
             self.message_user(
                 request,
                 f"{error_count} scholarship(s) could not be rejected.",

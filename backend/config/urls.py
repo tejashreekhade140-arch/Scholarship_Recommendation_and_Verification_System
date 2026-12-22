@@ -28,4 +28,5 @@ urlpatterns = [
     path('api/dashboard/', include('accounts.dashboard_urls')),
     path('api/admin/students/',include('accounts.admin_student_urls')),
     path('api/admin/imports/',include('scholarship_importer.urls')),
+    path('api/admin/reports/',include('accounts.report_urls')),
 ]

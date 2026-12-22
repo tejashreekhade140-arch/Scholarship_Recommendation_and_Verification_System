@@ -25,4 +25,5 @@ urlpatterns = [
     path('api/eligibility/', include('eligibility.urls')),
     path('api/recommendations/', include('recommendations.urls')),
     path('api/reminders/', include('reminders.urls')),
+    path('api/dashboard/', include('accounts.dashboard_urls')),
 ]

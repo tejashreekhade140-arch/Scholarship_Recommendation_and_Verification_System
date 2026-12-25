@@ -7,7 +7,12 @@ from django.utils import timezone
 from rest_framework.test import APIClient
 
 from accounts.models import User
-from .models import Scholarship, RequiredDocument
+
+from .models import (
+    Scholarship,
+    RequiredDocument,
+    ScholarshipVerification
+)
 
 
 class RequiredDocumentTests(TestCase):
@@ -50,6 +55,19 @@ class RequiredDocumentTests(TestCase):
             **common
         )
 
+        for scholarship in [
+            cls.scholarship,
+            cls.other_scholarship
+        ]:
+
+            ScholarshipVerification.objects.create(
+                scholarship=scholarship,
+                user=cls.admin,
+                verification_status='Verified',
+                source_url='https://example.com/scholarship',
+                verified_at=timezone.now()
+            )
+
     def setUp(self):
 
         self.client = APIClient()
@@ -85,6 +103,7 @@ class RequiredDocumentTests(TestCase):
 
         self.assertEqual(response.status_code, 201)
         self.assertTrue(response.data['is_mandatory'])
+
         self.assertEqual(
             response.data['scholarship'],
             self.scholarship.pk
@@ -120,6 +139,7 @@ class RequiredDocumentTests(TestCase):
         )
 
         self.assertEqual(response.status_code, 200)
+
         self.assertEqual(
             response.data['document_name'],
             'Income Certificate'
@@ -147,6 +167,7 @@ class RequiredDocumentTests(TestCase):
         )
 
         self.assertEqual(response.status_code, 204)
+
         self.assertEqual(
             RequiredDocument.objects.count(), 0
         )

@@ -4,7 +4,7 @@ from rest_framework.permissions import AllowAny, IsAdminUser, SAFE_METHODS
 
 from .models import Scholarship, EligibilityCriteria
 from .criteria_serializers import EligibilityCriteriaSerializer
-
+from .visibility import get_visible_scholarships
 
 class CriteriaListCreateView(generics.ListCreateAPIView):
 
@@ -17,8 +17,9 @@ class CriteriaListCreateView(generics.ListCreateAPIView):
         return [IsAdminUser()]
 
     def get_scholarship(self):
+
         return get_object_or_404(
-            Scholarship,
+            get_visible_scholarships(self.request.user),
             scholarship_id=self.kwargs['scholarship_id']
         )
 
@@ -45,6 +46,12 @@ class CriteriaDetailView(generics.RetrieveUpdateDestroyAPIView):
         return [IsAdminUser()]
 
     def get_queryset(self):
-        return EligibilityCriteria.objects.filter(
+
+        scholarship = get_object_or_404(
+            get_visible_scholarships(self.request.user),
             scholarship_id=self.kwargs['scholarship_id']
+        )
+
+        return EligibilityCriteria.objects.filter(
+            scholarship=scholarship
         )

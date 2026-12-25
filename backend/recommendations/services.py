@@ -4,9 +4,8 @@ from django.utils import timezone
 from django.db import transaction
 
 from accounts.models import StudentProfile
-from scholarships.models import Scholarship
 from eligibility.services import evaluate_eligibility
-
+from scholarships.visibility import get_public_scholarships
 from .models import Recommendation
 
 
@@ -37,10 +36,10 @@ def generate_recommendations(student):
         ).values_list('scholarship_id', flat=True)
     )
 
-    scholarships = Scholarship.objects.filter(
-        scholarship_status__iexact='Active',
-        deadline__gte=timezone.localdate()
-    ).prefetch_related('criteria', 'verifications')
+    scholarships = get_public_scholarships().prefetch_related(
+        'criteria',
+        'verifications'
+    )
 
     recommendations = []
     needs_review = []

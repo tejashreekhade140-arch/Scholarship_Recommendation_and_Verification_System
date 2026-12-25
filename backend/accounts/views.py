@@ -5,6 +5,7 @@ from rest_framework.response import Response
 from rest_framework.views import APIView
 from rest_framework_simplejwt.tokens import RefreshToken
 from rest_framework_simplejwt.exceptions import TokenError
+from rest_framework.permissions import BasePermission
 
 from .models import StudentProfile
 from .serializers import (
@@ -124,12 +125,22 @@ class CurrentUserView(APIView):
             status=status.HTTP_200_OK
         )
 
+class IsStudentUser(BasePermission):
+
+    message = 'Only students can access this profile.'
+
+    def has_permission(self, request, view):
+        return (
+            request.user.is_authenticated
+            and request.user.is_active
+            and request.user.role == 'Student'
+        )
 
 class StudentProfileView(APIView):
     """Authenticated API for viewing, creating and updating own student profile."""
 
-    permission_classes = [IsAuthenticated]
-
+    permission_classes = [IsAuthenticated, IsStudentUser]
+    
     def get(self, request):
         try:
             profile = StudentProfile.objects.get(user=request.user)

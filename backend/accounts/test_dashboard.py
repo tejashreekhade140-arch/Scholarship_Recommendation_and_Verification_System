@@ -69,6 +69,14 @@ class StudentDashboardTests(TestCase):
             academic_requirement='Minimum 65 percent'
         )
 
+        ScholarshipVerification.objects.create(
+            scholarship=cls.scholarship,
+            user=cls.admin,
+            verification_status='Verified',
+            source_url='https://example.com/scholarship',
+            verified_at=timezone.now()
+        )
+
     def setUp(self):
 
         self.client = APIClient()
@@ -86,9 +94,11 @@ class StudentDashboardTests(TestCase):
         response = self.client.get(self.url)
 
         self.assertEqual(response.status_code, 200)
+
         self.assertEqual(
             response.data['stats']['recommended'], 1
         )
+
         self.assertEqual(
             response.data['stats']['eligible'], 1
         )
@@ -182,7 +192,7 @@ class StudentDashboardTests(TestCase):
 
         for number in range(4):
 
-            Scholarship.objects.create(
+            scholarship = Scholarship.objects.create(
                 scholarship_name=f'Test Scholarship {number}',
                 provider_name='Test Provider',
                 applicable_category='SC',
@@ -191,6 +201,14 @@ class StudentDashboardTests(TestCase):
                 income_limit=Decimal('300000'),
                 eligible_course='MCA',
                 academic_requirement='Minimum 65 percent'
+            )
+
+            ScholarshipVerification.objects.create(
+                scholarship=scholarship,
+                user=self.admin,
+                verification_status='Verified',
+                source_url='https://example.com/scholarship',
+                verified_at=timezone.now()
             )
 
         response = self.client.get(self.url)

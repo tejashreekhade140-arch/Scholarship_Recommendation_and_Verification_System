@@ -130,6 +130,7 @@ class StudentProfileSerializer(serializers.ModelSerializer):
 
         return value
 
+
     def validate_family_income(self, value):
         if value < 0:
             raise serializers.ValidationError(

@@ -64,6 +64,16 @@ class RecommendationTests(TestCase):
             **common
         )
 
+        for scholarship in [cls.first, cls.second]:
+
+            ScholarshipVerification.objects.create(
+                scholarship=scholarship,
+                user=cls.admin,
+                verification_status='Verified',
+                source_url='https://example.com/scholarship',
+                verified_at=timezone.now()
+            )
+
     def setUp(self):
 
         self.client = APIClient()
@@ -143,31 +153,38 @@ class RecommendationTests(TestCase):
         self.assertEqual(response.data['total_recommendations'], 1)
         self.assertEqual(len(response.data['needs_review']), 1)
 
-    def test_verified_priority(self):
+    def test_verified_only_recommendations(self):
 
-        ScholarshipVerification.objects.create(
-            scholarship=self.second,
-            user=self.admin,
-            verification_status='Verified'
-        )
+        ScholarshipVerification.objects.filter(
+            scholarship=self.first
+        ).delete()
 
         response = self.client.get(self.url)
 
-        first = response.data['recommendations'][0]
+        self.assertEqual(response.status_code, 200)
 
-        self.assertEqual(first['scholarship_id'], self.second.pk)
+        self.assertEqual(
+            response.data['total_recommendations'], 1
+        )
+
+        self.assertEqual(
+            response.data['recommendations'][0]['scholarship_id'],
+            self.second.pk
+        )
 
     def test_rejected_scholarship(self):
 
         ScholarshipVerification.objects.create(
             scholarship=self.first,
             user=self.admin,
-            verification_status='Rejected'
+            verification_status='Rejected',
+            remarks='Test rejection'
         )
 
         response = self.client.get(self.url)
 
         self.assertEqual(response.data['total_recommendations'], 1)
+
         self.assertEqual(
             response.data['recommendations'][0]['scholarship_id'],
             self.second.pk

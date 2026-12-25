@@ -11,7 +11,11 @@ from rest_framework.test import APIClient
 from accounts.models import User
 from eligibility.services import evaluate_eligibility
 
-from .models import Scholarship, EligibilityCriteria
+from .models import (
+    Scholarship,
+    EligibilityCriteria,
+    ScholarshipVerification
+)
 
 
 class EligibilityCriteriaTests(TestCase):
@@ -56,6 +60,19 @@ class EligibilityCriteriaTests(TestCase):
             scholarship_name='Other Test Scholarship',
             **common
         )
+
+        for scholarship in [
+            cls.scholarship,
+            cls.other_scholarship
+        ]:
+
+            ScholarshipVerification.objects.create(
+                scholarship=scholarship,
+                user=cls.admin,
+                verification_status='Verified',
+                source_url='https://example.com/scholarship',
+                verified_at=timezone.now()
+            )
 
     def setUp(self):
 

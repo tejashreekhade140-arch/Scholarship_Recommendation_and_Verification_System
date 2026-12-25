@@ -4,7 +4,7 @@ from rest_framework.permissions import AllowAny, IsAdminUser, SAFE_METHODS
 
 from .models import Scholarship, RequiredDocument
 from .document_serializers import RequiredDocumentSerializer
-
+from .visibility import get_visible_scholarships
 
 class DocumentListCreateView(generics.ListCreateAPIView):
 
@@ -20,7 +20,7 @@ class DocumentListCreateView(generics.ListCreateAPIView):
     def get_scholarship(self):
 
         return get_object_or_404(
-            Scholarship,
+            get_visible_scholarships(self.request.user),
             scholarship_id=self.kwargs['scholarship_id']
         )
 
@@ -51,6 +51,11 @@ class DocumentDetailView(generics.RetrieveUpdateDestroyAPIView):
 
     def get_queryset(self):
 
-        return RequiredDocument.objects.filter(
+        scholarship = get_object_or_404(
+            get_visible_scholarships(self.request.user),
             scholarship_id=self.kwargs['scholarship_id']
+        )
+
+        return RequiredDocument.objects.filter(
+            scholarship=scholarship
         )

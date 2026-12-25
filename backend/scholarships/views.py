@@ -8,26 +8,34 @@ from .serializers import (
     ScholarshipSerializer,
     ScholarshipVerificationSerializer
 )
+from .visibility import get_visible_scholarships
 
 
 class ScholarshipListView(generics.ListAPIView):
-    """Public API to retrieve all scholarships."""
-
-    queryset = Scholarship.objects.prefetch_related(
-        'verifications'
-    ).order_by('-created_at')
 
     serializer_class = ScholarshipSerializer
     permission_classes = [AllowAny]
+
+    def get_queryset(self):
+
+        return get_visible_scholarships(
+            self.request.user
+        ).prefetch_related(
+            'verifications'
+        ).order_by('-created_at')
 
 
 class ScholarshipDetailView(generics.RetrieveAPIView):
-    """Public API to retrieve a single scholarship."""
 
-    queryset = Scholarship.objects.prefetch_related('verifications')
     serializer_class = ScholarshipSerializer
     permission_classes = [AllowAny]
     lookup_field = 'scholarship_id'
+
+    def get_queryset(self):
+
+        return get_visible_scholarships(
+            self.request.user
+        ).prefetch_related('verifications')
 
 
 class ScholarshipCreateView(generics.CreateAPIView):

@@ -8,7 +8,9 @@ from django.utils import timezone
 from rest_framework.test import APIClient
 
 from accounts.models import User, StudentProfile
-from scholarships.models import Scholarship
+from scholarships.models import Scholarship, ScholarshipVerification
+
+from .services import evaluate_eligibility
 
 
 class EligibilityTests(TestCase):
@@ -22,6 +24,16 @@ class EligibilityTests(TestCase):
             password='TemporaryTest@2026!',
             role=User.RoleChoices.STUDENT
         )
+
+        cls.admin = User.objects.create_user(
+            email='eligibility-admin@example.com',
+            name='Test Admin',
+            password='TemporaryAdmin@2026!',
+            role=User.RoleChoices.ADMIN
+        )
+
+        cls.admin.is_staff = True
+        cls.admin.save(update_fields=['is_staff'])
 
         cls.profile = StudentProfile.objects.create(
             user=cls.user,
@@ -42,6 +54,15 @@ class EligibilityTests(TestCase):
             income_limit=Decimal('300000'),
             eligible_course='MCA',
             academic_requirement='Minimum 65 percent'
+        )
+
+        ScholarshipVerification.objects.create(
+            scholarship=cls.scholarship,
+            user=cls.admin,
+            verification_status='Verified',
+            source_url='https://example.com/scholarship',
+            verified_at=timezone.now(),
+            remarks='Verified test scholarship'
         )
 
     def setUp(self):
@@ -82,15 +103,26 @@ class EligibilityTests(TestCase):
 
         response = self.client.get(self.url)
 
-        self.assertEqual(response.data['status'], 'not_eligible')
+        self.assertEqual(response.status_code, 404)
+
+        result = evaluate_eligibility(
+            self.profile,
+            self.scholarship
+        )
+
+        self.assertEqual(result['status'], 'not_eligible')
 
     def test_manual_review(self):
 
-        self.scholarship.academic_requirement = 'Minimum 7.5 CGPA'
+        self.scholarship.academic_requirement = (
+            'Minimum 7.5 CGPA'
+        )
+
         self.scholarship.save()
 
         response = self.client.get(self.url)
 
+        self.assertEqual(response.status_code, 200)
         self.assertEqual(response.data['status'], 'needs_review')
 
     def test_unauthenticated_user(self):
@@ -116,5 +148,50 @@ class EligibilityTests(TestCase):
         )
 
         response = self.client.get(url)
+
+        self.assertEqual(response.status_code, 404)
+
+    def test_unverified_scholarship(self):
+
+        ScholarshipVerification.objects.filter(
+            scholarship=self.scholarship
+        ).delete()
+
+        response = self.client.get(self.url)
+
+        self.assertEqual(response.status_code, 404)
+
+    def test_pending_scholarship(self):
+
+        ScholarshipVerification.objects.create(
+            scholarship=self.scholarship,
+            user=self.admin,
+            verification_status='Pending',
+            remarks='Pending review'
+        )
+
+        response = self.client.get(self.url)
+
+        self.assertEqual(response.status_code, 404)
+
+    def test_rejected_scholarship(self):
+
+        ScholarshipVerification.objects.create(
+            scholarship=self.scholarship,
+            user=self.admin,
+            verification_status='Rejected',
+            remarks='Test rejection'
+        )
+
+        response = self.client.get(self.url)
+
+        self.assertEqual(response.status_code, 404)
+
+    def test_inactive_scholarship(self):
+
+        self.scholarship.scholarship_status = 'Inactive'
+        self.scholarship.save()
+
+        response = self.client.get(self.url)
 
         self.assertEqual(response.status_code, 404)

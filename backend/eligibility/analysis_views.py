@@ -8,8 +8,7 @@ from rest_framework.views import APIView
 
 from accounts.models import User, StudentProfile
 from recommendations.models import EligibilityAnalysis
-from scholarships.models import Scholarship
-
+from scholarships.visibility import get_public_scholarships
 from .analysis_services import save_eligibility_analysis
 
 
@@ -40,7 +39,7 @@ class EligibilityAnalysisView(APIView):
         student = self.get_student(request)
 
         scholarship = get_object_or_404(
-            Scholarship,
+            get_public_scholarships(),
             pk=scholarship_id
         )
 
@@ -76,7 +75,7 @@ class EligibilityAnalysisView(APIView):
         student = self.get_student(request)
 
         scholarship = get_object_or_404(
-            Scholarship,
+            get_public_scholarships(),
             pk=scholarship_id
         )
 

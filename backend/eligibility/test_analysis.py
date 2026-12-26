@@ -8,7 +8,11 @@ from django.utils import timezone
 from rest_framework.test import APIClient
 
 from accounts.models import User, StudentProfile
-from scholarships.models import Scholarship, EligibilityCriteria
+from scholarships.models import (
+    Scholarship,
+    EligibilityCriteria,
+    ScholarshipVerification
+)
 from recommendations.models import EligibilityAnalysis
 
 
@@ -42,8 +46,11 @@ class EligibilityAnalysisTests(TestCase):
             email='analysis-admin@example.com',
             name='Test Admin',
             password='TemporaryAdmin@2026!',
-            role='Admin'
+            role=User.RoleChoices.ADMIN
         )
+
+        cls.admin.is_staff = True
+        cls.admin.save(update_fields=['is_staff'])
 
         profile_data = {
             'dob': date(2003, 1, 1),
@@ -73,6 +80,15 @@ class EligibilityAnalysisTests(TestCase):
             income_limit=Decimal('300000'),
             eligible_course='MCA',
             academic_requirement='Minimum 65 percent'
+        )
+
+        ScholarshipVerification.objects.create(
+            scholarship=cls.scholarship,
+            user=cls.admin,
+            verification_status='Verified',
+            source_url='https://example.com/scholarship',
+            verified_at=timezone.now(),
+            remarks='Verified test scholarship'
         )
 
         cls.criterion = EligibilityCriteria.objects.create(
@@ -113,14 +129,18 @@ class EligibilityAnalysisTests(TestCase):
 
     def test_retrieve_analysis(self):
 
-        self.client.post(self.url)
+        create_response = self.client.post(self.url)
+
+        self.assertEqual(create_response.status_code, 200)
 
         response = self.client.get(self.url)
 
         self.assertEqual(response.status_code, 200)
         self.assertEqual(response.data['saved_checks'], 1)
+
         self.assertEqual(
-            response.data['overall_status'], 'eligible'
+            response.data['overall_status'],
+            'eligible'
         )
 
     def test_empty_analysis(self):
@@ -133,16 +153,22 @@ class EligibilityAnalysisTests(TestCase):
 
     def test_no_duplicates(self):
 
-        self.client.post(self.url)
-        self.client.post(self.url)
+        first_response = self.client.post(self.url)
+        second_response = self.client.post(self.url)
+
+        self.assertEqual(first_response.status_code, 200)
+        self.assertEqual(second_response.status_code, 200)
 
         self.assertEqual(
-            EligibilityAnalysis.objects.count(), 1
+            EligibilityAnalysis.objects.count(),
+            1
         )
 
     def test_recalculate_after_profile_update(self):
 
-        self.client.post(self.url)
+        first_response = self.client.post(self.url)
+
+        self.assertEqual(first_response.status_code, 200)
 
         self.profile.domicile_state = 'Gujarat'
         self.profile.save()
@@ -150,8 +176,10 @@ class EligibilityAnalysisTests(TestCase):
         response = self.client.post(self.url)
 
         self.assertEqual(response.status_code, 200)
+
         self.assertEqual(
-            response.data['status'], 'not_eligible'
+            response.data['status'],
+            'not_eligible'
         )
 
         record = EligibilityAnalysis.objects.get(
@@ -164,7 +192,9 @@ class EligibilityAnalysisTests(TestCase):
 
     def test_student_data_isolation(self):
 
-        self.client.post(self.url)
+        first_response = self.client.post(self.url)
+
+        self.assertEqual(first_response.status_code, 200)
 
         self.client.force_authenticate(
             user=self.other_student
@@ -175,10 +205,13 @@ class EligibilityAnalysisTests(TestCase):
         self.assertEqual(response.status_code, 200)
         self.assertEqual(response.data['saved_checks'], 0)
 
-        self.client.post(self.url)
+        second_response = self.client.post(self.url)
+
+        self.assertEqual(second_response.status_code, 200)
 
         self.assertEqual(
-            EligibilityAnalysis.objects.count(), 2
+            EligibilityAnalysis.objects.count(),
+            2
         )
 
     def test_unauthorized_access(self):
@@ -186,11 +219,13 @@ class EligibilityAnalysisTests(TestCase):
         self.client.force_authenticate(user=None)
 
         self.assertEqual(
-            self.client.get(self.url).status_code, 401
+            self.client.get(self.url).status_code,
+            401
         )
 
         self.assertEqual(
-            self.client.post(self.url).status_code, 401
+            self.client.post(self.url).status_code,
+            401
         )
 
     def test_admin_access_denied(self):
@@ -198,18 +233,18 @@ class EligibilityAnalysisTests(TestCase):
         self.client.force_authenticate(user=self.admin)
 
         self.assertEqual(
-            self.client.get(self.url).status_code, 403
+            self.client.get(self.url).status_code,
+            403
         )
 
         self.assertEqual(
-            self.client.post(self.url).status_code, 403
+            self.client.post(self.url).status_code,
+            403
         )
 
     def test_missing_student_profile(self):
 
-        self.client.force_authenticate(
-            user=self.no_profile
-        )
+        self.client.force_authenticate(user=self.no_profile)
 
         response = self.client.post(self.url)
 
@@ -246,6 +281,100 @@ class EligibilityAnalysisTests(TestCase):
         response = self.client.get(url)
 
         self.assertEqual(response.status_code, 200)
+
         self.assertEqual(
-            EligibilityAnalysis.objects.count(), 0
+            EligibilityAnalysis.objects.count(),
+            0
+        )
+
+    def test_unverified_scholarship(self):
+
+        ScholarshipVerification.objects.filter(
+            scholarship=self.scholarship
+        ).delete()
+
+        self.assertEqual(
+            self.client.get(self.url).status_code,
+            404
+        )
+
+        self.assertEqual(
+            self.client.post(self.url).status_code,
+            404
+        )
+
+        self.assertEqual(
+            EligibilityAnalysis.objects.count(),
+            0
+        )
+
+    def test_rejected_scholarship(self):
+
+        response = self.client.post(self.url)
+
+        self.assertEqual(response.status_code, 200)
+
+        ScholarshipVerification.objects.create(
+            scholarship=self.scholarship,
+            user=self.admin,
+            verification_status='Rejected',
+            remarks='Test rejection'
+        )
+
+        self.assertEqual(
+            self.client.get(self.url).status_code,
+            404
+        )
+
+        self.assertEqual(
+            self.client.post(self.url).status_code,
+            404
+        )
+
+        self.assertEqual(
+            EligibilityAnalysis.objects.count(),
+            1
+        )
+
+    def test_inactive_scholarship(self):
+
+        self.scholarship.scholarship_status = 'Inactive'
+        self.scholarship.save()
+
+        self.assertEqual(
+            self.client.get(self.url).status_code,
+            404
+        )
+
+        self.assertEqual(
+            self.client.post(self.url).status_code,
+            404
+        )
+
+        self.assertEqual(
+            EligibilityAnalysis.objects.count(),
+            0
+        )
+
+    def test_expired_scholarship(self):
+
+        self.scholarship.deadline = (
+            timezone.localdate() - timedelta(days=1)
+        )
+
+        self.scholarship.save()
+
+        self.assertEqual(
+            self.client.get(self.url).status_code,
+            404
+        )
+
+        self.assertEqual(
+            self.client.post(self.url).status_code,
+            404
+        )
+
+        self.assertEqual(
+            EligibilityAnalysis.objects.count(),
+            0
         )

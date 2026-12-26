@@ -6,8 +6,7 @@ from rest_framework.response import Response
 from rest_framework.views import APIView
 
 from accounts.models import User, StudentProfile
-from scholarships.models import Scholarship
-
+from scholarships.visibility import get_public_scholarships
 from .services import evaluate_eligibility
 
 
@@ -34,7 +33,7 @@ class EligibilityCheckView(APIView):
             )
 
         scholarship = get_object_or_404(
-            Scholarship.objects.prefetch_related('criteria'),
+            get_public_scholarships().prefetch_related('criteria'),
             pk=scholarship_id
         )
 

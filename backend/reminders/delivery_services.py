@@ -7,6 +7,7 @@ from django.utils import timezone
 
 from accounts.models import StudentProfile
 from recommendations.models import Recommendation
+from scholarships.visibility import get_public_scholarships
 
 from .models import DeadlineReminder
 from .services import (
@@ -48,20 +49,12 @@ def process_reminder(reminder_id, student_id):
         recommend_status='Saved'
     ).exists()
 
-    latest_verification = scholarship.verifications.order_by(
-        '-created_at', '-pk'
-    ).first()
-
-    is_rejected = (
-        latest_verification is not None
-        and latest_verification.verification_status == 'Rejected'
-    )
-
+    # Cancel reminders for unsaved scholarships,
+    # inactive students or inactive scholarships.
     if (
         not is_saved
         or not student.user.is_active
         or scholarship.scholarship_status.strip().lower() != 'active'
-        or is_rejected
     ):
 
         reminder.reminder_status = 'Cancelled'
@@ -70,6 +63,7 @@ def process_reminder(reminder_id, student_id):
 
         return 'cancelled'
 
+    # Do not send reminders after the application deadline.
     if scholarship.deadline < timezone.localdate():
 
         reminder.reminder_status = 'Inactive'
@@ -77,6 +71,17 @@ def process_reminder(reminder_id, student_id):
         reminder.save()
 
         return 'expired'
+
+    # Only verified scholarships can receive reminders.
+    if not get_public_scholarships().filter(
+        pk=scholarship.pk
+    ).exists():
+
+        reminder.reminder_status = 'Cancelled'
+        reminder.status = 'Cancelled'
+        reminder.save()
+
+        return 'cancelled'
 
     # Recalculate the schedule if the deadline has changed.
     reminder.scheduled_at = calculate_scheduled_at(

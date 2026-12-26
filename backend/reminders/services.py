@@ -7,6 +7,7 @@ from rest_framework.exceptions import ValidationError
 
 from accounts.models import StudentProfile
 from scholarships.models import Scholarship
+from scholarships.visibility import get_public_scholarships
 from recommendations.models import Recommendation
 
 from .models import DeadlineReminder
@@ -71,16 +72,12 @@ def schedule_deadline_reminders(student, scholarship):
             'The scholarship deadline has passed.'
         )
 
-    latest_verification = scholarship.verifications.order_by(
-        '-created_at', '-pk'
-    ).first()
+    if not get_public_scholarships().filter(
+        pk=scholarship.pk
+    ).exists():
 
-    if (
-        latest_verification
-        and latest_verification.verification_status == 'Rejected'
-    ):
         raise ValidationError(
-            'This scholarship has been rejected.'
+            'Reminders are available only for verified scholarships.'
         )
 
     now = timezone.now()

@@ -5,6 +5,7 @@ from rest_framework.views import APIView
 
 from accounts.models import User, StudentProfile
 from recommendations.models import Recommendation
+from scholarships.visibility import get_public_scholarships
 
 from .models import DeadlineReminder
 from .serializers import DeadlineReminderSerializer
@@ -35,9 +36,13 @@ class DeadlineReminderListView(APIView):
             recommend_status='Saved'
         ).values_list('scholarship_id', flat=True)
 
+        available_ids = get_public_scholarships().filter(
+            pk__in=saved_ids
+        ).values_list('pk', flat=True)
+
         reminders = DeadlineReminder.objects.filter(
             student=student,
-            scholarship_id__in=saved_ids
+            scholarship_id__in=available_ids
         ).exclude(
             reminder_status='Cancelled'
         ).select_related(

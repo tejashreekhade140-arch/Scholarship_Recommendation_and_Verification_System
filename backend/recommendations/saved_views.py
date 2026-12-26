@@ -7,8 +7,10 @@ from rest_framework.response import Response
 from rest_framework.views import APIView
 
 from accounts.models import User, StudentProfile
-from scholarships.models import Scholarship
+
+from scholarships.visibility import get_public_scholarships
 from scholarships.serializers import ScholarshipSerializer
+
 from reminders.serializers import DeadlineReminderSerializer
 from eligibility.services import evaluate_eligibility
 
@@ -46,21 +48,54 @@ class SavedScholarshipListView(SavedScholarshipBaseView):
 
         student = self.get_student(request)
 
-        records = Recommendation.objects.filter(
-            student=student,
-            recommend_status='Saved'
-        ).select_related(
-            'scholarship'
-        ).prefetch_related(
-            'scholarship__criteria',
-            'scholarship__verifications'
-        ).order_by('scholarship__deadline')
+        records = list(
+            Recommendation.objects.filter(
+                student=student,
+                recommend_status='Saved'
+            ).select_related(
+                'scholarship'
+            ).prefetch_related(
+                'scholarship__criteria',
+                'scholarship__verifications'
+            ).order_by('scholarship__deadline')
+        )
+
+        available_ids = set(
+            get_public_scholarships().filter(
+                pk__in=[
+                    record.scholarship_id
+                    for record in records
+                ]
+            ).values_list('pk', flat=True)
+        )
 
         saved_scholarships = []
 
         for record in records:
 
             scholarship = record.scholarship
+
+            is_available = scholarship.pk in available_ids
+
+            if not is_available:
+
+                saved_scholarships.append({
+                    'scholarship_id': scholarship.pk,
+                    'scholarship_name': (
+                        scholarship.scholarship_name
+                    ),
+                    'recommend_id': record.recommend_id,
+                    'is_saved': True,
+                    'is_available': False,
+                    'availability_reason': (
+                        'This scholarship is no longer available.'
+                    ),
+                    'eligibility_status': 'unavailable',
+                    'match_score': None,
+                    'official_app_url': None
+                })
+
+                continue
 
             result = evaluate_eligibility(
                 student,
@@ -74,6 +109,8 @@ class SavedScholarshipListView(SavedScholarshipBaseView):
             data.update({
                 'recommend_id': record.recommend_id,
                 'is_saved': True,
+                'is_available': True,
+                'availability_reason': None,
                 'eligibility_status': result['status'],
                 'match_score': calculate_match_score(
                     result['checks']
@@ -96,7 +133,7 @@ class SavedScholarshipDetailView(SavedScholarshipBaseView):
         student = self.get_student(request)
 
         scholarship = get_object_or_404(
-            Scholarship,
+            get_public_scholarships(),
             pk=scholarship_id
         )
 
@@ -121,10 +158,22 @@ class SavedScholarshipDetailView(SavedScholarshipBaseView):
 
         student = self.get_student(request)
 
-        scholarship = get_object_or_404(
-            Scholarship,
-            pk=scholarship_id
-        )
+        saved_record = Recommendation.objects.filter(
+            student=student,
+            scholarship_id=scholarship_id,
+            recommend_status='Saved'
+        ).select_related(
+            'scholarship'
+        ).first()
+
+        if saved_record is not None:
+            scholarship = saved_record.scholarship
+
+        else:
+            scholarship = get_object_or_404(
+                get_public_scholarships(),
+                pk=scholarship_id
+            )
 
         cancelled_count = unsave_scholarship(
             student,

@@ -11,6 +11,8 @@ from recommendations.services import generate_recommendations
 from reminders.models import DeadlineReminder
 from reminders.serializers import DeadlineReminderSerializer
 
+from scholarships.visibility import get_public_scholarships
+
 from .models import User, StudentProfile
 from .serializers import UserSerializer, StudentProfileSerializer
 
@@ -126,9 +128,16 @@ class StudentDashboardView(APIView):
                 recommend_status='Saved'
             ).select_related(
                 'scholarship'
-            ).prefetch_related(
-                'scholarship__verifications'
             ).order_by('scholarship__deadline')
+        )
+
+        available_ids = set(
+            get_public_scholarships().filter(
+                pk__in=[
+                    record.scholarship_id
+                    for record in saved_records
+                ]
+            ).values_list('pk', flat=True)
         )
 
         upcoming_deadlines = []
@@ -137,26 +146,7 @@ class StudentDashboardView(APIView):
 
             scholarship = record.scholarship
 
-            latest_verification = max(
-                scholarship.verifications.all(),
-                key=lambda item: (
-                    item.created_at, item.pk
-                ),
-                default=None
-            )
-
-            is_rejected = (
-                latest_verification is not None
-                and latest_verification.verification_status
-                == 'Rejected'
-            )
-
-            if (
-                scholarship.scholarship_status.strip().lower()
-                != 'active'
-                or scholarship.deadline < today
-                or is_rejected
-            ):
+            if scholarship.pk not in available_ids:
                 continue
 
             upcoming_deadlines.append({

@@ -6,7 +6,6 @@ from django.utils import timezone
 from rest_framework import generics, status
 from rest_framework.exceptions import ValidationError
 from rest_framework.pagination import PageNumberPagination
-from rest_framework.permissions import BasePermission
 from rest_framework.response import Response
 from rest_framework.views import APIView
 
@@ -15,6 +14,7 @@ from rest_framework_simplejwt.token_blacklist.models import (
     BlacklistedToken
 )
 
+from .permissions import IsScholarSpotAdmin
 from .models import User, PasswordResetOTP
 
 from .admin_student_serializers import (
@@ -22,21 +22,6 @@ from .admin_student_serializers import (
     AdminStudentDetailSerializer,
     AdminStudentStatusSerializer
 )
-
-
-class IsScholarSpotAdmin(BasePermission):
-
-    def has_permission(self, request, view):
-
-        user = request.user
-
-        return bool(
-            user
-            and user.is_authenticated
-            and user.is_active
-            and user.is_staff
-            and user.role == User.RoleChoices.ADMIN
-        )
 
 
 class StudentPagination(PageNumberPagination):
@@ -81,27 +66,33 @@ class AdminStudentListView(generics.ListAPIView):
             )
 
         if account_status == 'active':
+
             queryset = queryset.filter(is_active=True)
 
         elif account_status == 'inactive':
+
             queryset = queryset.filter(is_active=False)
 
         elif account_status != 'all':
+
             raise ValidationError({
                 'status': 'Use active, inactive or all.'
             })
 
         if profile_status == 'complete':
+
             queryset = queryset.filter(
                 student_profile__isnull=False
             )
 
         elif profile_status == 'incomplete':
+
             queryset = queryset.filter(
                 student_profile__isnull=True
             )
 
         elif profile_status != 'all':
+
             raise ValidationError({
                 'profile': 'Use complete, incomplete or all.'
             })
@@ -173,11 +164,13 @@ class AdminStudentStatusView(APIView):
             )
 
             for token in tokens:
+
                 BlacklistedToken.objects.get_or_create(
                     token=token
                 )
 
         else:
+
             student.save(update_fields=['is_active'])
 
         message = (

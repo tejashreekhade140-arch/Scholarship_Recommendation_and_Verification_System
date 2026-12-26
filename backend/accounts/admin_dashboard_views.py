@@ -1,13 +1,20 @@
 from datetime import timedelta
 
-from django.db.models import Count, OuterRef, Subquery, Value, CharField
+from django.db.models import (
+    Count,
+    OuterRef,
+    Subquery,
+    Value,
+    CharField
+)
+
 from django.db.models.functions import Coalesce
 from django.utils import timezone
 
-from rest_framework.permissions import IsAdminUser
-from rest_framework.exceptions import PermissionDenied
 from rest_framework.response import Response
 from rest_framework.views import APIView
+
+from .permissions import IsScholarSpotAdmin
 
 from accounts.models import User, StudentProfile
 from scholarships.models import Scholarship, ScholarshipVerification
@@ -27,6 +34,7 @@ def get_status_counts(queryset, field, statuses):
     )
 
     for record in records:
+
         counts[record[field]] = record['total']
 
     return counts
@@ -34,14 +42,9 @@ def get_status_counts(queryset, field, statuses):
 
 class AdminDashboardView(APIView):
 
-    permission_classes = [IsAdminUser]
+    permission_classes = [IsScholarSpotAdmin]
 
     def get(self, request):
-
-        if request.user.role != 'Admin':
-            raise PermissionDenied(
-                'Only administrators can access this dashboard.'
-            )
 
         today = timezone.localdate()
 
@@ -80,7 +83,12 @@ class AdminDashboardView(APIView):
         verification_counts = get_status_counts(
             scholarships,
             'current_verification_status',
-            ['Verified', 'Pending', 'Rejected', 'Unverified']
+            [
+                'Verified',
+                'Pending',
+                'Rejected',
+                'Unverified'
+            ]
         )
 
         open_scholarships = scholarships.filter(
@@ -161,6 +169,7 @@ class AdminDashboardView(APIView):
             'today': today,
 
             'stats': {
+
                 'total_students': total_students,
 
                 'active_students': active_students,
@@ -209,11 +218,17 @@ class AdminDashboardView(APIView):
                     recommendation_counts['Saved']
                 ),
 
-                'pending_reminders': reminder_counts['Pending'],
+                'pending_reminders': (
+                    reminder_counts['Pending']
+                ),
 
-                'sent_reminders': reminder_counts['Sent'],
+                'sent_reminders': (
+                    reminder_counts['Sent']
+                ),
 
-                'failed_reminders': reminder_counts['Failed']
+                'failed_reminders': (
+                    reminder_counts['Failed']
+                )
             },
 
             'verification_statuses': verification_counts,

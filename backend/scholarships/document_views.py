@@ -1,10 +1,14 @@
 from django.shortcuts import get_object_or_404
-from rest_framework import generics
-from rest_framework.permissions import AllowAny, IsAdminUser, SAFE_METHODS
 
-from .models import Scholarship, RequiredDocument
+from rest_framework import generics
+from rest_framework.permissions import AllowAny, SAFE_METHODS
+
+from accounts.permissions import IsScholarSpotAdmin
+
+from .models import RequiredDocument
 from .document_serializers import RequiredDocumentSerializer
 from .visibility import get_visible_scholarships
+
 
 class DocumentListCreateView(generics.ListCreateAPIView):
 
@@ -13,9 +17,10 @@ class DocumentListCreateView(generics.ListCreateAPIView):
     def get_permissions(self):
 
         if self.request.method in SAFE_METHODS:
+
             return [AllowAny()]
 
-        return [IsAdminUser()]
+        return [IsScholarSpotAdmin()]
 
     def get_scholarship(self):
 
@@ -28,7 +33,10 @@ class DocumentListCreateView(generics.ListCreateAPIView):
 
         return RequiredDocument.objects.filter(
             scholarship=self.get_scholarship()
-        ).order_by('-is_mandatory', 'document_name')
+        ).order_by(
+            '-is_mandatory',
+            'document_name'
+        )
 
     def perform_create(self, serializer):
 
@@ -37,17 +45,21 @@ class DocumentListCreateView(generics.ListCreateAPIView):
         )
 
 
-class DocumentDetailView(generics.RetrieveUpdateDestroyAPIView):
+class DocumentDetailView(
+    generics.RetrieveUpdateDestroyAPIView
+):
 
     serializer_class = RequiredDocumentSerializer
+
     lookup_field = 'required_doc_id'
 
     def get_permissions(self):
 
         if self.request.method in SAFE_METHODS:
+
             return [AllowAny()]
 
-        return [IsAdminUser()]
+        return [IsScholarSpotAdmin()]
 
     def get_queryset(self):
 

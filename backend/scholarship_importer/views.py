@@ -9,8 +9,7 @@ from rest_framework.pagination import PageNumberPagination
 from rest_framework.response import Response
 from rest_framework.views import APIView
 
-from accounts.admin_student_views import IsScholarSpotAdmin
-
+from accounts.permissions import IsScholarSpotAdmin
 from .models import PendingScholarship
 
 from .serializers import (

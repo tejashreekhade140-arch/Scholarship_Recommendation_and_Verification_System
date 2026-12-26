@@ -8,8 +8,7 @@ from rest_framework.exceptions import NotFound
 from rest_framework.response import Response
 from rest_framework.views import APIView
 
-from .admin_student_views import IsScholarSpotAdmin
-
+from .permissions import IsScholarSpotAdmin
 from .report_services import (
     REPORT_TITLES,
     generate_report

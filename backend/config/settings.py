@@ -186,6 +186,7 @@ SIMPLE_JWT = {
     'BLACKLIST_AFTER_ROTATION': True,
     'USER_ID_FIELD': 'user_id',
     'USER_ID_CLAIM': 'user_id',
+    'CHECK_REVOKE_TOKEN': True,
 }
 
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'

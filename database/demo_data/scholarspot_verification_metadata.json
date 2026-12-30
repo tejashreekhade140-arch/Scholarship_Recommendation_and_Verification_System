@@ -1,0 +1,98 @@
+[
+  {
+    "scholarship_id": 1,
+    "verification_status": "Pending",
+    "source_url": "https://scholarships.gov.in/public/schemeGuidelines/AICTE/AICTE_3039_G.pdf",
+    "verified_at": null
+  },
+  {
+    "scholarship_id": 2,
+    "verification_status": "Pending",
+    "source_url": "https://scholarships.gov.in/public/schemeGuidelines/AICTE/AICTE_2010_G.pdf",
+    "verified_at": null
+  },
+  {
+    "scholarship_id": 3,
+    "verification_status": "Pending",
+    "source_url": "https://scholarships.gov.in/public/schemeGuidelines/AICTE/AICTE_2011_G.pdf",
+    "verified_at": null
+  },
+  {
+    "scholarship_id": 4,
+    "verification_status": "Pending",
+    "source_url": "https://scholarships.gov.in/public/schemeGuidelines/AICTE/AICTE_2013_G.pdf",
+    "verified_at": null
+  },
+  {
+    "scholarship_id": 5,
+    "verification_status": "Pending",
+    "source_url": "https://scholarships.gov.in/public/schemeGuidelines/AICTE/AICTE_2012_G.pdf",
+    "verified_at": null
+  },
+  {
+    "scholarship_id": 6,
+    "verification_status": "Pending",
+    "source_url": "https://scholarships.gov.in/public/schemeGuidelines/AICTE/AICTE_3038_G.pdf",
+    "verified_at": null
+  },
+  {
+    "scholarship_id": 7,
+    "verification_status": "Pending",
+    "source_url": "https://scholarships.gov.in/public/schemeGuidelines/Guidelines_ISHAN UDAY_2324.pdf",
+    "verified_at": null
+  },
+  {
+    "scholarship_id": 8,
+    "verification_status": "Verified",
+    "source_url": "https://scholarships.gov.in/public/schemeGuidelines/Guidelines_NATIONAL_SCHOLARSHIP_FOR_POSTGRADUATE_STUDIES_UGC_2324.pdf",
+    "verified_at": "2026-12-30T12:01:00Z"
+  },
+  {
+    "scholarship_id": 9,
+    "verification_status": "Pending",
+    "source_url": "https://scholarships.gov.in/public/schemeGuidelines/GuidelinesforICAR_NTS_Scholarship_3103_3104.pdf",
+    "verified_at": null
+  },
+  {
+    "scholarship_id": 10,
+    "verification_status": "Pending",
+    "source_url": "https://scholarships.gov.in/public/schemeGuidelines/RevisedGuidelinesforICAR_JRF_SRFandPG_Scholarship_3105_3106.pdf",
+    "verified_at": null
+  },
+  {
+    "scholarship_id": 11,
+    "verification_status": "Pending",
+    "source_url": "https://scholarships.gov.in/public/schemeGuidelines/GuidelinesforICAR_NTS_Scholarship_3103_3104.pdf",
+    "verified_at": null
+  },
+  {
+    "scholarship_id": 12,
+    "verification_status": "Pending",
+    "source_url": "https://scholarships.gov.in/public/schemeGuidelines/DEPDGuidelines_1.pdf",
+    "verified_at": null
+  },
+  {
+    "scholarship_id": 13,
+    "verification_status": "Pending",
+    "source_url": "https://scholarships.gov.in/public/schemeGuidelines/DEPDGuidelines_1.pdf",
+    "verified_at": null
+  },
+  {
+    "scholarship_id": 14,
+    "verification_status": "Pending",
+    "source_url": "https://scholarships.gov.in/public/schemeGuidelines/CSSS_GUIDLINES_07022024_updated.pdf",
+    "verified_at": null
+  },
+  {
+    "scholarship_id": 15,
+    "verification_status": "Pending",
+    "source_url": "https://scholarships.gov.in/public/schemeGuidelines/tribalfellowshipguideline.pdf",
+    "verified_at": null
+  },
+  {
+    "scholarship_id": 16,
+    "verification_status": "Verified",
+    "source_url": "https://scholarships.gov.in/allschemesdomicile?stateidschems=77",
+    "verified_at": "2026-12-30T12:12:00Z"
+  }
+]

@@ -1,0 +1,2136 @@
+[
+{
+  "model": "scholarships.scholarship",
+  "pk": 1,
+  "fields": {
+    "scholarship_name": "AICTE - Swanath Scholarship Scheme ( Technical Degree) (Welfare Based Scheme)",
+    "provider_name": "All India Council For Technical Education",
+    "description": "Benefit: INR 50,000 per eligible year, subject to applicable course duration and renewal rules.\nEligibility: Regular degree at an AICTE-approved institution; Admission in year 1 or eligible lateral entry into year 2; No simultaneous incompatible government scholarship or financial support; Annual family income limit INR 8 lakh under scheme rules; Qualifying orphan, COVID-bereaved, martyr family or specified parental critical illness or accident circumstance.\nAcademic requirement: Qualifying admission and documented welfare eligibility.\nOfficial guidelines: https://scholarships.gov.in/public/schemeGuidelines/AICTE/AICTE_3039_G.pdf\nOfficial FAQ: https://scholarships.gov.in/public/schemeGuidelines/AICTE/AICTE_3039_F.pdf\nNSP listing: https://scholarships.gov.in/All-Scholarships\nReview note: Check exact evidence for the applicable family circumstance; newer guideline circumstances require case-specific review.",
+    "applicable_category": "All",
+    "scholarship_status": "Active",
+    "amount": "50000.00",
+    "official_app_url": "https://scholarships.gov.in/Students",
+    "deadline": "2026-12-31",
+    "academic_requirement": "Qualifying admission and documented welfare eligibility.",
+    "income_limit": "800000.00",
+    "eligible_course": null,
+    "created_at": "2026-12-30T11:39:17.726Z",
+    "updated_at": "2026-12-30T11:39:17.726Z"
+  }
+},
+{
+  "model": "scholarships.scholarship",
+  "pk": 2,
+  "fields": {
+    "scholarship_name": "AICTE - Pragati Scholarship Scheme For Girl Students ( Technical Degree) (Merit Based Scheme)",
+    "provider_name": "All India Council For Technical Education",
+    "description": "Benefit: INR 50,000 per eligible year, subject to applicable course duration and renewal rules.\nEligibility: Regular degree at an AICTE-approved institution; Admission in year 1 or eligible lateral entry into year 2; No simultaneous incompatible government scholarship or financial support; Applicant is a girl student; At most two eligible girls per family; Selection based on qualifying examination merit; Confirm exact annual family income boundary with the current FAQ.\nAcademic requirement: Merit in the relevant qualifying examination; no single fixed percentage specified.\nOfficial guidelines: https://scholarships.gov.in/public/schemeGuidelines/AICTE/AICTE_2010_G.pdf\nOfficial FAQ: https://scholarships.gov.in/public/schemeGuidelines/AICTE/AICTE_2010_F.pdf\nNSP listing: https://scholarships.gov.in/All-Scholarships\nReview note: Guideline uses up to INR 8 lakh, while FAQ wording is below INR 8 lakh. Exact boundary needs confirmation.",
+    "applicable_category": "All",
+    "scholarship_status": "Active",
+    "amount": "50000.00",
+    "official_app_url": "https://scholarships.gov.in/Students",
+    "deadline": "2026-12-31",
+    "academic_requirement": "Merit in the relevant qualifying examination; no single fixed percentage specified.",
+    "income_limit": null,
+    "eligible_course": null,
+    "created_at": "2026-12-30T11:39:17.760Z",
+    "updated_at": "2026-12-30T11:39:17.760Z"
+  }
+},
+{
+  "model": "scholarships.scholarship",
+  "pk": 3,
+  "fields": {
+    "scholarship_name": "AICTE - Pragati Scholarship Scheme For Girl Students  ( Technical Diploma) (Merit Based Scheme)",
+    "provider_name": "All India Council For Technical Education",
+    "description": "Benefit: INR 50,000 per eligible year, subject to applicable course duration and renewal rules.\nEligibility: Regular diploma at an AICTE-approved institution; Admission in year 1 or eligible lateral entry into year 2; No simultaneous incompatible government scholarship or financial support; Applicant is a girl student; At most two eligible girls per family; Selection based on qualifying examination merit; Confirm exact annual family income boundary with the current FAQ.\nAcademic requirement: Merit in the relevant qualifying examination; no single fixed percentage specified.\nOfficial guidelines: https://scholarships.gov.in/public/schemeGuidelines/AICTE/AICTE_2011_G.pdf\nOfficial FAQ: https://scholarships.gov.in/public/schemeGuidelines/AICTE/AICTE_2011_F.pdf\nNSP listing: https://scholarships.gov.in/All-Scholarships\nReview note: Guideline uses up to INR 8 lakh, while FAQ wording is below INR 8 lakh. Exact boundary needs confirmation.",
+    "applicable_category": "All",
+    "scholarship_status": "Active",
+    "amount": "50000.00",
+    "official_app_url": "https://scholarships.gov.in/Students",
+    "deadline": "2026-12-31",
+    "academic_requirement": "Merit in the relevant qualifying examination; no single fixed percentage specified.",
+    "income_limit": null,
+    "eligible_course": null,
+    "created_at": "2026-12-30T11:39:17.778Z",
+    "updated_at": "2026-12-30T11:39:17.778Z"
+  }
+},
+{
+  "model": "scholarships.scholarship",
+  "pk": 4,
+  "fields": {
+    "scholarship_name": "AICTE - Saksham Scholarship Scheme For Specially Abled Student ( Technical Diploma) (Welfare Based Scheme)",
+    "provider_name": "All India Council For Technical Education",
+    "description": "Benefit: INR 50,000 per eligible year, subject to applicable course duration and renewal rules.\nEligibility: Regular diploma at an AICTE-approved institution; Admission in year 1 or eligible lateral entry into year 2; No simultaneous incompatible government scholarship or financial support; Disability of at least 40 percent; Confirm exact annual family income boundary with the current FAQ.\nAcademic requirement: Qualifying admission to an eligible technical programme.\nOfficial guidelines: https://scholarships.gov.in/public/schemeGuidelines/AICTE/AICTE_2013_G.pdf\nOfficial FAQ: https://scholarships.gov.in/public/schemeGuidelines/AICTE/AICTE_2013_F.pdf\nNSP listing: https://scholarships.gov.in/All-Scholarships\nReview note: Guideline uses up to INR 8 lakh, while FAQ wording is below INR 8 lakh. Exact boundary needs confirmation.",
+    "applicable_category": "All",
+    "scholarship_status": "Active",
+    "amount": "50000.00",
+    "official_app_url": "https://scholarships.gov.in/Students",
+    "deadline": "2026-12-31",
+    "academic_requirement": "Qualifying admission to an eligible technical programme.",
+    "income_limit": null,
+    "eligible_course": null,
+    "created_at": "2026-12-30T11:39:17.798Z",
+    "updated_at": "2026-12-30T11:39:17.798Z"
+  }
+},
+{
+  "model": "scholarships.scholarship",
+  "pk": 5,
+  "fields": {
+    "scholarship_name": "AICTE - Saksham Scholarship Scheme For Specially Abled Student ( Technical Degree) (Welfare Based Scheme)",
+    "provider_name": "All India Council For Technical Education",
+    "description": "Benefit: INR 50,000 per eligible year, subject to applicable course duration and renewal rules.\nEligibility: Regular degree at an AICTE-approved institution; Admission in year 1 or eligible lateral entry into year 2; No simultaneous incompatible government scholarship or financial support; Disability of at least 40 percent; Confirm exact annual family income boundary with the current FAQ.\nAcademic requirement: Qualifying admission to an eligible technical programme.\nOfficial guidelines: https://scholarships.gov.in/public/schemeGuidelines/AICTE/AICTE_2012_G.pdf\nOfficial FAQ: https://scholarships.gov.in/public/schemeGuidelines/AICTE/AICTE_2012_F.pdf\nNSP listing: https://scholarships.gov.in/All-Scholarships\nReview note: Guideline uses up to INR 8 lakh, while FAQ wording is below INR 8 lakh. Exact boundary needs confirmation.",
+    "applicable_category": "All",
+    "scholarship_status": "Active",
+    "amount": "50000.00",
+    "official_app_url": "https://scholarships.gov.in/Students",
+    "deadline": "2026-12-31",
+    "academic_requirement": "Qualifying admission to an eligible technical programme.",
+    "income_limit": null,
+    "eligible_course": null,
+    "created_at": "2026-12-30T11:39:17.811Z",
+    "updated_at": "2026-12-30T11:39:17.811Z"
+  }
+},
+{
+  "model": "scholarships.scholarship",
+  "pk": 6,
+  "fields": {
+    "scholarship_name": "AICTE - Swanath Scholarship Scheme (Technical Diploma) (Welfare Based Scheme)",
+    "provider_name": "All India Council For Technical Education",
+    "description": "Benefit: INR 50,000 per eligible year, subject to applicable course duration and renewal rules.\nEligibility: Regular diploma at an AICTE-approved institution; Admission in year 1 or eligible lateral entry into year 2; No simultaneous incompatible government scholarship or financial support; Annual family income limit INR 8 lakh under scheme rules; Qualifying orphan, COVID-bereaved, martyr family or specified parental critical illness or accident circumstance.\nAcademic requirement: Qualifying admission and documented welfare eligibility.\nOfficial guidelines: https://scholarships.gov.in/public/schemeGuidelines/AICTE/AICTE_3038_G.pdf\nOfficial FAQ: https://scholarships.gov.in/public/schemeGuidelines/AICTE/AICTE_3038_F.pdf\nNSP listing: https://scholarships.gov.in/All-Scholarships\nReview note: Check exact evidence for the applicable family circumstance; newer guideline circumstances require case-specific review.",
+    "applicable_category": "All",
+    "scholarship_status": "Active",
+    "amount": "50000.00",
+    "official_app_url": "https://scholarships.gov.in/Students",
+    "deadline": "2026-12-31",
+    "academic_requirement": "Qualifying admission and documented welfare eligibility.",
+    "income_limit": "800000.00",
+    "eligible_course": null,
+    "created_at": "2026-12-30T11:39:17.826Z",
+    "updated_at": "2026-12-30T11:39:17.826Z"
+  }
+},
+{
+  "model": "scholarships.scholarship",
+  "pk": 7,
+  "fields": {
+    "scholarship_name": "Ishan Uday Special Scholarship Scheme For NER  (Merit Based Scheme)",
+    "provider_name": "UGC",
+    "description": "Benefit: INR 8,000 per month for ten months of an eligible academic year.\nEligibility: Domicile in the North Eastern Region; Class 12 completed in the North Eastern Region; First regular full-time recognized undergraduate degree; Family income strictly below INR 4.5 lakh annually; No management-quota admission or concurrent scholarship.\nAcademic requirement: Merit-based selection after qualifying Class 12 examination.\nOfficial guidelines: https://scholarships.gov.in/public/schemeGuidelines/Guidelines_ISHAN UDAY_2324.pdf\nOfficial FAQ: https://scholarships.gov.in/public/FAQ/FAQ_Ishanuday.pdf\nNSP listing: https://scholarships.gov.in/All-Scholarships\nReview note: Income comparison is strict, so it is not encoded using the app's less-than-or-equal income field.",
+    "applicable_category": "All",
+    "scholarship_status": "Active",
+    "amount": "80000.00",
+    "official_app_url": "https://scholarships.gov.in/Students",
+    "deadline": "2026-12-31",
+    "academic_requirement": "Merit-based selection after qualifying Class 12 examination.",
+    "income_limit": null,
+    "eligible_course": null,
+    "created_at": "2026-12-30T11:39:17.841Z",
+    "updated_at": "2026-12-30T11:39:17.841Z"
+  }
+},
+{
+  "model": "scholarships.scholarship",
+  "pk": 8,
+  "fields": {
+    "scholarship_name": "National Scholarship For Post Graduate Studies (Merit Based Scheme)",
+    "provider_name": "UGC",
+    "description": "Benefit: INR 15,000 per month for ten months per academic year, for up to two eligible years.\nEligibility: First year of first regular postgraduate degree at an eligible institution; Age below 30 at admission; Recognized undergraduate qualification; No concurrent incompatible scholarship; No family income ceiling stated in the FAQ.\nAcademic requirement: Merit-based selection for a recognized first postgraduate degree.\nOfficial guidelines: https://scholarships.gov.in/public/schemeGuidelines/Guidelines_NATIONAL_SCHOLARSHIP_FOR_POSTGRADUATE_STUDIES_UGC_2324.pdf\nOfficial FAQ: https://scholarships.gov.in/public/FAQ/FAQ_NSPG.pdf\nNSP listing: https://scholarships.gov.in/All-Scholarships\nReview note: Applicant does not upload individual certificates at application according to the FAQ; institutional verification is required.",
+    "applicable_category": "All",
+    "scholarship_status": "Active",
+    "amount": "150000.00",
+    "official_app_url": "https://scholarships.gov.in/Students",
+    "deadline": "2026-12-31",
+    "academic_requirement": "Merit-based selection for a recognized first postgraduate degree.",
+    "income_limit": null,
+    "eligible_course": null,
+    "created_at": "2026-12-30T11:39:17.866Z",
+    "updated_at": "2026-12-30T11:39:17.866Z"
+  }
+},
+{
+  "model": "scholarships.scholarship",
+  "pk": 9,
+  "fields": {
+    "scholarship_name": "Icar National Talent Scholarship(Nts-Ug) (Merit Based Scheme)",
+    "provider_name": "Department of Agriculture Research and Education",
+    "description": "Benefit: Current linked FAQ states INR 3,000 monthly; older linked guidelines state INR 2,000 monthly.\nEligibility: Eligible undergraduate programme in an agricultural university outside the student's domicile state; Admission through the relevant ICAR all-India quota process; Meet ICAR academic progression, attendance and conduct requirements; No concurrent incompatible scholarship.\nAcademic requirement: Merit and allocation through the relevant ICAR admission process.\nOfficial guidelines: https://scholarships.gov.in/public/schemeGuidelines/GuidelinesforICAR_NTS_Scholarship_3103_3104.pdf\nOfficial FAQ: https://scholarships.gov.in/public/FAQ/FAQsforICAR_NTS-UG_3103.pdf\nNSP listing: https://scholarships.gov.in/All-Scholarships\nReview note: Conflicting rates in older guidelines and FAQ. Confirm the applicable 2026-27 award before publication; numeric amount left blank.",
+    "applicable_category": "All",
+    "scholarship_status": "Active",
+    "amount": null,
+    "official_app_url": "https://scholarships.gov.in/Students",
+    "deadline": "2026-12-31",
+    "academic_requirement": "Merit and allocation through the relevant ICAR admission process.",
+    "income_limit": null,
+    "eligible_course": null,
+    "created_at": "2026-12-30T11:39:17.886Z",
+    "updated_at": "2026-12-30T11:39:17.886Z"
+  }
+},
+{
+  "model": "scholarships.scholarship",
+  "pk": 10,
+  "fields": {
+    "scholarship_name": "Icar Post Graduate Scholarship(Pgs) (Merit Based Scheme)",
+    "provider_name": "Department of Agriculture Research and Education",
+    "description": "Benefit: Linked FAQ states INR 12,640 monthly plus INR 6,000 annual contingency, subject to applicable award conditions.\nEligibility: Eligible agricultural postgraduate programme through ICAR all-India quota; Meet category-specific ICAR admission and merit requirements; Maintain academic progress and observe award conditions; No concurrent incompatible award.\nAcademic requirement: ICAR entrance merit and applicable category-specific qualifying marks or equivalent grade.\nOfficial guidelines: https://scholarships.gov.in/public/schemeGuidelines/RevisedGuidelinesforICAR_JRF_SRFandPG_Scholarship_3105_3106.pdf\nOfficial FAQ: https://scholarships.gov.in/public/FAQ/FAQsforICAR _PGS_Scholarship_3105.pdf\nNSP listing: https://scholarships.gov.in/All-Scholarships\nReview note: Older guideline linked; confirm the current year's rate, selection and disbursement procedure. Not a universal fixed annual award.",
+    "applicable_category": "All",
+    "scholarship_status": "Active",
+    "amount": null,
+    "official_app_url": "https://scholarships.gov.in/Students",
+    "deadline": "2026-12-31",
+    "academic_requirement": "ICAR entrance merit and applicable category-specific qualifying marks or equivalent grade.",
+    "income_limit": null,
+    "eligible_course": null,
+    "created_at": "2026-12-30T11:39:17.909Z",
+    "updated_at": "2026-12-30T11:39:17.909Z"
+  }
+},
+{
+  "model": "scholarships.scholarship",
+  "pk": 11,
+  "fields": {
+    "scholarship_name": "Icar National Talent Scholarship(Nts-Pg) (Merit Based Scheme)",
+    "provider_name": "Department of Agriculture Research and Education",
+    "description": "Benefit: Current linked FAQ states INR 5,000 monthly; older linked guidelines state INR 3,000 monthly.\nEligibility: Eligible postgraduate programme in an agricultural university outside the student's domicile state; Admission through the relevant ICAR all-India quota process; Meet ICAR academic progression, attendance and conduct requirements; No concurrent incompatible scholarship.\nAcademic requirement: Merit and allocation through the relevant ICAR admission process.\nOfficial guidelines: https://scholarships.gov.in/public/schemeGuidelines/GuidelinesforICAR_NTS_Scholarship_3103_3104.pdf\nOfficial FAQ: https://scholarships.gov.in/public/FAQ/FAQsforICAR_NTS-PG_3104.pdf\nNSP listing: https://scholarships.gov.in/All-Scholarships\nReview note: Conflicting rates in older guidelines and FAQ. Confirm the applicable 2026-27 award before publication; numeric amount left blank.",
+    "applicable_category": "All",
+    "scholarship_status": "Active",
+    "amount": null,
+    "official_app_url": "https://scholarships.gov.in/Students",
+    "deadline": "2026-12-31",
+    "academic_requirement": "Merit and allocation through the relevant ICAR admission process.",
+    "income_limit": null,
+    "eligible_course": null,
+    "created_at": "2026-12-30T11:39:17.933Z",
+    "updated_at": "2026-12-30T11:39:17.933Z"
+  }
+},
+{
+  "model": "scholarships.scholarship",
+  "pk": 12,
+  "fields": {
+    "scholarship_name": "Scholarship For Top Class Education For Students With Disabilities (Welfare Based Scheme)",
+    "provider_name": "Department of Empowerment of Persons with Disabilities",
+    "description": "Benefit: Variable fee reimbursement, maintenance, disability and other admissible allowances as applicable.\nEligibility: Indian national with benchmark disability of at least 40 percent; Meet current UDID and Aadhaar verification requirements; Family eligibility limits apply, with specified twin exception; No concurrent incompatible scholarship; Recognized regular higher education at a notified institution.\nAcademic requirement: Admission to an eligible notified institution and qualifying course.\nOfficial guidelines: https://scholarships.gov.in/public/schemeGuidelines/DEPDGuidelines_1.pdf\nOfficial FAQ: https://scholarships.gov.in/public/schemeGuidelines/DEPDFAQ.pdf\nNSP listing: https://scholarships.gov.in/All-Scholarships\nReview note: Benefit depends on fees, residence and other conditions; no single uniform annual amount.",
+    "applicable_category": "All",
+    "scholarship_status": "Active",
+    "amount": null,
+    "official_app_url": "https://scholarships.gov.in/Students",
+    "deadline": "2026-12-31",
+    "academic_requirement": "Admission to an eligible notified institution and qualifying course.",
+    "income_limit": "800000.00",
+    "eligible_course": null,
+    "created_at": "2026-12-30T11:39:17.956Z",
+    "updated_at": "2026-12-30T11:39:17.956Z"
+  }
+},
+{
+  "model": "scholarships.scholarship",
+  "pk": 13,
+  "fields": {
+    "scholarship_name": "Post Matric Scholarship For Students With Disabilities (Welfare Based Scheme)",
+    "provider_name": "Department of Empowerment of Persons with Disabilities",
+    "description": "Benefit: Variable maintenance, disability and other admissible allowances as applicable.\nEligibility: Indian national with benchmark disability of at least 40 percent; Meet current UDID and Aadhaar verification requirements; Family eligibility limits apply, with specified twin exception; No concurrent incompatible scholarship; Eligible recognized post-matric programme, through applicable master's level.\nAcademic requirement: Recognized post-matric education up to eligible postgraduate level.\nOfficial guidelines: https://scholarships.gov.in/public/schemeGuidelines/DEPDGuidelines_1.pdf\nOfficial FAQ: https://scholarships.gov.in/public/schemeGuidelines/DEPDFAQ.pdf\nNSP listing: https://scholarships.gov.in/All-Scholarships\nReview note: Benefit varies by programme and other conditions; no single uniform annual amount.",
+    "applicable_category": "All",
+    "scholarship_status": "Active",
+    "amount": null,
+    "official_app_url": "https://scholarships.gov.in/Students",
+    "deadline": "2026-12-31",
+    "academic_requirement": "Recognized post-matric education up to eligible postgraduate level.",
+    "income_limit": "250000.00",
+    "eligible_course": null,
+    "created_at": "2026-12-30T11:39:17.974Z",
+    "updated_at": "2026-12-30T11:39:17.974Z"
+  }
+},
+{
+  "model": "scholarships.scholarship",
+  "pk": 14,
+  "fields": {
+    "scholarship_name": "PM-USP – Central Sector Scheme Of Scholarship For College And University Students (CSSS) (Merit Based Scheme)",
+    "provider_name": "Department of Higher Education",
+    "description": "Benefit: INR 12,000/year in the first three undergraduate years; INR 20,000/year for eligible postgraduate or later professional years.\nEligibility: Fresh applicant must meet the relevant Class 12 board percentile cutoff; Regular recognized degree, not diploma or distance learning; No concurrent scholarship or fee reimbursement prohibited by scheme; Renewal requires applicable marks and attendance thresholds.\nAcademic requirement: Class 12 board results above the 80th percentile in the relevant stream; not simply 80 percent marks.\nOfficial guidelines: https://scholarships.gov.in/public/schemeGuidelines/CSSS_GUIDLINES_07022024_updated.pdf\nOfficial FAQ: https://scholarships.gov.in/public/schemeGuidelines/FAQ_DOHE_CSSS.pdf\nNSP listing: https://scholarships.gov.in/All-Scholarships\nReview note: Check whether the current listing applies to the applicant's fresh or renewal route; annual amount varies.",
+    "applicable_category": "All",
+    "scholarship_status": "Active",
+    "amount": null,
+    "official_app_url": "https://scholarships.gov.in/Students",
+    "deadline": "2026-12-31",
+    "academic_requirement": "Class 12 board results above the 80th percentile in the relevant stream; not simply 80 percent marks.",
+    "income_limit": "450000.00",
+    "eligible_course": null,
+    "created_at": "2026-12-30T11:39:17.991Z",
+    "updated_at": "2026-12-30T11:39:17.991Z"
+  }
+},
+{
+  "model": "scholarships.scholarship",
+  "pk": 15,
+  "fields": {
+    "scholarship_name": "National Fellowship And Scholarship For Higher Education Of ST Students - Scholarship (Formally Top Class Education For Schedule Tribe Students)  (Merit Based Scheme)",
+    "provider_name": "Ministry of Tribal Affairs",
+    "description": "Benefit: Variable admissible tuition, living and other education allowances.\nEligibility: Scheduled Tribe applicant; Admission to eligible notified institution and course; Annual family income generally up to INR 6 lakh, subject to applicable exceptions; No incompatible concurrent scholarship; management quota restrictions apply.\nAcademic requirement: Merit and admission in an eligible notified institution/programme.\nOfficial guidelines: https://scholarships.gov.in/public/schemeGuidelines/tribalfellowshipguideline.pdf\nOfficial FAQ: https://scholarships.gov.in/public/schemeGuidelines/tribalfellowshipfaq.pdf\nNSP listing: https://scholarships.gov.in/All-Scholarships\nReview note: The linked guideline explicitly covers 2021-22 through 2025-26. Obtain current 2026-27 confirmation before verifying.",
+    "applicable_category": "ST",
+    "scholarship_status": "Active",
+    "amount": null,
+    "official_app_url": "https://scholarships.gov.in/Students",
+    "deadline": "2026-12-31",
+    "academic_requirement": "Merit and admission in an eligible notified institution/programme.",
+    "income_limit": null,
+    "eligible_course": null,
+    "created_at": "2026-12-30T11:39:18.014Z",
+    "updated_at": "2026-12-30T11:39:18.014Z"
+  }
+},
+{
+  "model": "scholarships.scholarship",
+  "pk": 16,
+  "fields": {
+    "scholarship_name": "PM YASASVI Post Matric Scholarship Scheme For OBC EBC And DNT - Maharashtra (Welfare Based Scheme)",
+    "provider_name": "Government of Maharashtra",
+    "description": "Post-matric financial assistance under PM YASASVI for eligible Maharashtra students. Annual family income ceiling is INR 250000. Benefits vary by course. Current institutional instructions cover fresh first-year and applicable direct second-year admissions. Confirm category eligibility, course details and documents with the institution. Official listing: https://scholarships.gov.in/allschemesdomicile?stateidschems=77 Application guidance: https://vjti.ac.in/wp-content/uploads/2026/12/NSP-Procedure-2026.pdf",
+    "applicable_category": "OBC, EBC, DNT, SBC, VJNT",
+    "scholarship_status": "Active",
+    "amount": null,
+    "official_app_url": "https://scholarships.gov.in/Students",
+    "deadline": "2027-01-31",
+    "academic_requirement": "Admission to an eligible recognized post-matric education programme.",
+    "income_limit": "250000.00",
+    "eligible_course": null,
+    "created_at": "2026-12-30T12:11:00.630Z",
+    "updated_at": "2026-12-30T12:11:00.630Z"
+  }
+},
+{
+  "model": "scholarships.eligibilitycriteria",
+  "pk": 1,
+  "fields": {
+    "scholarship": 1,
+    "criteria_name": "Regular degree at an AICTE-approved institution",
+    "criteria_type": "manual",
+    "comparison_operator": "manual",
+    "is_mandatory": true,
+    "course": null,
+    "state": null
+  }
+},
+{
+  "model": "scholarships.eligibilitycriteria",
+  "pk": 2,
+  "fields": {
+    "scholarship": 1,
+    "criteria_name": "Admission in year 1 or eligible lateral entry into year 2",
+    "criteria_type": "manual",
+    "comparison_operator": "manual",
+    "is_mandatory": true,
+    "course": null,
+    "state": null
+  }
+},
+{
+  "model": "scholarships.eligibilitycriteria",
+  "pk": 3,
+  "fields": {
+    "scholarship": 1,
+    "criteria_name": "No simultaneous incompatible government scholarship or financial support",
+    "criteria_type": "manual",
+    "comparison_operator": "manual",
+    "is_mandatory": true,
+    "course": null,
+    "state": null
+  }
+},
+{
+  "model": "scholarships.eligibilitycriteria",
+  "pk": 4,
+  "fields": {
+    "scholarship": 1,
+    "criteria_name": "Annual family income limit INR 8 lakh under scheme rules",
+    "criteria_type": "manual",
+    "comparison_operator": "manual",
+    "is_mandatory": true,
+    "course": null,
+    "state": null
+  }
+},
+{
+  "model": "scholarships.eligibilitycriteria",
+  "pk": 5,
+  "fields": {
+    "scholarship": 1,
+    "criteria_name": "Qualifying orphan, COVID-bereaved, martyr family or specified parental critical illness or accident circumstance",
+    "criteria_type": "manual",
+    "comparison_operator": "manual",
+    "is_mandatory": true,
+    "course": null,
+    "state": null
+  }
+},
+{
+  "model": "scholarships.eligibilitycriteria",
+  "pk": 6,
+  "fields": {
+    "scholarship": 2,
+    "criteria_name": "Regular degree at an AICTE-approved institution",
+    "criteria_type": "manual",
+    "comparison_operator": "manual",
+    "is_mandatory": true,
+    "course": null,
+    "state": null
+  }
+},
+{
+  "model": "scholarships.eligibilitycriteria",
+  "pk": 7,
+  "fields": {
+    "scholarship": 2,
+    "criteria_name": "Admission in year 1 or eligible lateral entry into year 2",
+    "criteria_type": "manual",
+    "comparison_operator": "manual",
+    "is_mandatory": true,
+    "course": null,
+    "state": null
+  }
+},
+{
+  "model": "scholarships.eligibilitycriteria",
+  "pk": 8,
+  "fields": {
+    "scholarship": 2,
+    "criteria_name": "No simultaneous incompatible government scholarship or financial support",
+    "criteria_type": "manual",
+    "comparison_operator": "manual",
+    "is_mandatory": true,
+    "course": null,
+    "state": null
+  }
+},
+{
+  "model": "scholarships.eligibilitycriteria",
+  "pk": 9,
+  "fields": {
+    "scholarship": 2,
+    "criteria_name": "Applicant is a girl student",
+    "criteria_type": "manual",
+    "comparison_operator": "manual",
+    "is_mandatory": true,
+    "course": null,
+    "state": null
+  }
+},
+{
+  "model": "scholarships.eligibilitycriteria",
+  "pk": 10,
+  "fields": {
+    "scholarship": 2,
+    "criteria_name": "At most two eligible girls per family",
+    "criteria_type": "manual",
+    "comparison_operator": "manual",
+    "is_mandatory": true,
+    "course": null,
+    "state": null
+  }
+},
+{
+  "model": "scholarships.eligibilitycriteria",
+  "pk": 11,
+  "fields": {
+    "scholarship": 2,
+    "criteria_name": "Selection based on qualifying examination merit",
+    "criteria_type": "manual",
+    "comparison_operator": "manual",
+    "is_mandatory": true,
+    "course": null,
+    "state": null
+  }
+},
+{
+  "model": "scholarships.eligibilitycriteria",
+  "pk": 12,
+  "fields": {
+    "scholarship": 2,
+    "criteria_name": "Confirm exact annual family income boundary with the current FAQ",
+    "criteria_type": "manual",
+    "comparison_operator": "manual",
+    "is_mandatory": true,
+    "course": null,
+    "state": null
+  }
+},
+{
+  "model": "scholarships.eligibilitycriteria",
+  "pk": 13,
+  "fields": {
+    "scholarship": 3,
+    "criteria_name": "Regular diploma at an AICTE-approved institution",
+    "criteria_type": "manual",
+    "comparison_operator": "manual",
+    "is_mandatory": true,
+    "course": null,
+    "state": null
+  }
+},
+{
+  "model": "scholarships.eligibilitycriteria",
+  "pk": 14,
+  "fields": {
+    "scholarship": 3,
+    "criteria_name": "Admission in year 1 or eligible lateral entry into year 2",
+    "criteria_type": "manual",
+    "comparison_operator": "manual",
+    "is_mandatory": true,
+    "course": null,
+    "state": null
+  }
+},
+{
+  "model": "scholarships.eligibilitycriteria",
+  "pk": 15,
+  "fields": {
+    "scholarship": 3,
+    "criteria_name": "No simultaneous incompatible government scholarship or financial support",
+    "criteria_type": "manual",
+    "comparison_operator": "manual",
+    "is_mandatory": true,
+    "course": null,
+    "state": null
+  }
+},
+{
+  "model": "scholarships.eligibilitycriteria",
+  "pk": 16,
+  "fields": {
+    "scholarship": 3,
+    "criteria_name": "Applicant is a girl student",
+    "criteria_type": "manual",
+    "comparison_operator": "manual",
+    "is_mandatory": true,
+    "course": null,
+    "state": null
+  }
+},
+{
+  "model": "scholarships.eligibilitycriteria",
+  "pk": 17,
+  "fields": {
+    "scholarship": 3,
+    "criteria_name": "At most two eligible girls per family",
+    "criteria_type": "manual",
+    "comparison_operator": "manual",
+    "is_mandatory": true,
+    "course": null,
+    "state": null
+  }
+},
+{
+  "model": "scholarships.eligibilitycriteria",
+  "pk": 18,
+  "fields": {
+    "scholarship": 3,
+    "criteria_name": "Selection based on qualifying examination merit",
+    "criteria_type": "manual",
+    "comparison_operator": "manual",
+    "is_mandatory": true,
+    "course": null,
+    "state": null
+  }
+},
+{
+  "model": "scholarships.eligibilitycriteria",
+  "pk": 19,
+  "fields": {
+    "scholarship": 3,
+    "criteria_name": "Confirm exact annual family income boundary with the current FAQ",
+    "criteria_type": "manual",
+    "comparison_operator": "manual",
+    "is_mandatory": true,
+    "course": null,
+    "state": null
+  }
+},
+{
+  "model": "scholarships.eligibilitycriteria",
+  "pk": 20,
+  "fields": {
+    "scholarship": 4,
+    "criteria_name": "Regular diploma at an AICTE-approved institution",
+    "criteria_type": "manual",
+    "comparison_operator": "manual",
+    "is_mandatory": true,
+    "course": null,
+    "state": null
+  }
+},
+{
+  "model": "scholarships.eligibilitycriteria",
+  "pk": 21,
+  "fields": {
+    "scholarship": 4,
+    "criteria_name": "Admission in year 1 or eligible lateral entry into year 2",
+    "criteria_type": "manual",
+    "comparison_operator": "manual",
+    "is_mandatory": true,
+    "course": null,
+    "state": null
+  }
+},
+{
+  "model": "scholarships.eligibilitycriteria",
+  "pk": 22,
+  "fields": {
+    "scholarship": 4,
+    "criteria_name": "No simultaneous incompatible government scholarship or financial support",
+    "criteria_type": "manual",
+    "comparison_operator": "manual",
+    "is_mandatory": true,
+    "course": null,
+    "state": null
+  }
+},
+{
+  "model": "scholarships.eligibilitycriteria",
+  "pk": 23,
+  "fields": {
+    "scholarship": 4,
+    "criteria_name": "Disability of at least 40 percent",
+    "criteria_type": "manual",
+    "comparison_operator": "manual",
+    "is_mandatory": true,
+    "course": null,
+    "state": null
+  }
+},
+{
+  "model": "scholarships.eligibilitycriteria",
+  "pk": 24,
+  "fields": {
+    "scholarship": 4,
+    "criteria_name": "Confirm exact annual family income boundary with the current FAQ",
+    "criteria_type": "manual",
+    "comparison_operator": "manual",
+    "is_mandatory": true,
+    "course": null,
+    "state": null
+  }
+},
+{
+  "model": "scholarships.eligibilitycriteria",
+  "pk": 25,
+  "fields": {
+    "scholarship": 5,
+    "criteria_name": "Regular degree at an AICTE-approved institution",
+    "criteria_type": "manual",
+    "comparison_operator": "manual",
+    "is_mandatory": true,
+    "course": null,
+    "state": null
+  }
+},
+{
+  "model": "scholarships.eligibilitycriteria",
+  "pk": 26,
+  "fields": {
+    "scholarship": 5,
+    "criteria_name": "Admission in year 1 or eligible lateral entry into year 2",
+    "criteria_type": "manual",
+    "comparison_operator": "manual",
+    "is_mandatory": true,
+    "course": null,
+    "state": null
+  }
+},
+{
+  "model": "scholarships.eligibilitycriteria",
+  "pk": 27,
+  "fields": {
+    "scholarship": 5,
+    "criteria_name": "No simultaneous incompatible government scholarship or financial support",
+    "criteria_type": "manual",
+    "comparison_operator": "manual",
+    "is_mandatory": true,
+    "course": null,
+    "state": null
+  }
+},
+{
+  "model": "scholarships.eligibilitycriteria",
+  "pk": 28,
+  "fields": {
+    "scholarship": 5,
+    "criteria_name": "Disability of at least 40 percent",
+    "criteria_type": "manual",
+    "comparison_operator": "manual",
+    "is_mandatory": true,
+    "course": null,
+    "state": null
+  }
+},
+{
+  "model": "scholarships.eligibilitycriteria",
+  "pk": 29,
+  "fields": {
+    "scholarship": 5,
+    "criteria_name": "Confirm exact annual family income boundary with the current FAQ",
+    "criteria_type": "manual",
+    "comparison_operator": "manual",
+    "is_mandatory": true,
+    "course": null,
+    "state": null
+  }
+},
+{
+  "model": "scholarships.eligibilitycriteria",
+  "pk": 30,
+  "fields": {
+    "scholarship": 6,
+    "criteria_name": "Regular diploma at an AICTE-approved institution",
+    "criteria_type": "manual",
+    "comparison_operator": "manual",
+    "is_mandatory": true,
+    "course": null,
+    "state": null
+  }
+},
+{
+  "model": "scholarships.eligibilitycriteria",
+  "pk": 31,
+  "fields": {
+    "scholarship": 6,
+    "criteria_name": "Admission in year 1 or eligible lateral entry into year 2",
+    "criteria_type": "manual",
+    "comparison_operator": "manual",
+    "is_mandatory": true,
+    "course": null,
+    "state": null
+  }
+},
+{
+  "model": "scholarships.eligibilitycriteria",
+  "pk": 32,
+  "fields": {
+    "scholarship": 6,
+    "criteria_name": "No simultaneous incompatible government scholarship or financial support",
+    "criteria_type": "manual",
+    "comparison_operator": "manual",
+    "is_mandatory": true,
+    "course": null,
+    "state": null
+  }
+},
+{
+  "model": "scholarships.eligibilitycriteria",
+  "pk": 33,
+  "fields": {
+    "scholarship": 6,
+    "criteria_name": "Annual family income limit INR 8 lakh under scheme rules",
+    "criteria_type": "manual",
+    "comparison_operator": "manual",
+    "is_mandatory": true,
+    "course": null,
+    "state": null
+  }
+},
+{
+  "model": "scholarships.eligibilitycriteria",
+  "pk": 34,
+  "fields": {
+    "scholarship": 6,
+    "criteria_name": "Qualifying orphan, COVID-bereaved, martyr family or specified parental critical illness or accident circumstance",
+    "criteria_type": "manual",
+    "comparison_operator": "manual",
+    "is_mandatory": true,
+    "course": null,
+    "state": null
+  }
+},
+{
+  "model": "scholarships.eligibilitycriteria",
+  "pk": 35,
+  "fields": {
+    "scholarship": 7,
+    "criteria_name": "Domicile in the North Eastern Region",
+    "criteria_type": "manual",
+    "comparison_operator": "manual",
+    "is_mandatory": true,
+    "course": null,
+    "state": null
+  }
+},
+{
+  "model": "scholarships.eligibilitycriteria",
+  "pk": 36,
+  "fields": {
+    "scholarship": 7,
+    "criteria_name": "Class 12 completed in the North Eastern Region",
+    "criteria_type": "manual",
+    "comparison_operator": "manual",
+    "is_mandatory": true,
+    "course": null,
+    "state": null
+  }
+},
+{
+  "model": "scholarships.eligibilitycriteria",
+  "pk": 37,
+  "fields": {
+    "scholarship": 7,
+    "criteria_name": "First regular full-time recognized undergraduate degree",
+    "criteria_type": "manual",
+    "comparison_operator": "manual",
+    "is_mandatory": true,
+    "course": null,
+    "state": null
+  }
+},
+{
+  "model": "scholarships.eligibilitycriteria",
+  "pk": 38,
+  "fields": {
+    "scholarship": 7,
+    "criteria_name": "Family income strictly below INR 4.5 lakh annually",
+    "criteria_type": "manual",
+    "comparison_operator": "manual",
+    "is_mandatory": true,
+    "course": null,
+    "state": null
+  }
+},
+{
+  "model": "scholarships.eligibilitycriteria",
+  "pk": 39,
+  "fields": {
+    "scholarship": 7,
+    "criteria_name": "No management-quota admission or concurrent scholarship",
+    "criteria_type": "manual",
+    "comparison_operator": "manual",
+    "is_mandatory": true,
+    "course": null,
+    "state": null
+  }
+},
+{
+  "model": "scholarships.eligibilitycriteria",
+  "pk": 40,
+  "fields": {
+    "scholarship": 8,
+    "criteria_name": "First year of first regular postgraduate degree at an eligible institution",
+    "criteria_type": "manual",
+    "comparison_operator": "manual",
+    "is_mandatory": true,
+    "course": null,
+    "state": null
+  }
+},
+{
+  "model": "scholarships.eligibilitycriteria",
+  "pk": 41,
+  "fields": {
+    "scholarship": 8,
+    "criteria_name": "Age below 30 at admission",
+    "criteria_type": "manual",
+    "comparison_operator": "manual",
+    "is_mandatory": true,
+    "course": null,
+    "state": null
+  }
+},
+{
+  "model": "scholarships.eligibilitycriteria",
+  "pk": 42,
+  "fields": {
+    "scholarship": 8,
+    "criteria_name": "Recognized undergraduate qualification",
+    "criteria_type": "manual",
+    "comparison_operator": "manual",
+    "is_mandatory": true,
+    "course": null,
+    "state": null
+  }
+},
+{
+  "model": "scholarships.eligibilitycriteria",
+  "pk": 43,
+  "fields": {
+    "scholarship": 8,
+    "criteria_name": "No concurrent incompatible scholarship",
+    "criteria_type": "manual",
+    "comparison_operator": "manual",
+    "is_mandatory": true,
+    "course": null,
+    "state": null
+  }
+},
+{
+  "model": "scholarships.eligibilitycriteria",
+  "pk": 44,
+  "fields": {
+    "scholarship": 8,
+    "criteria_name": "No family income ceiling stated in the FAQ",
+    "criteria_type": "manual",
+    "comparison_operator": "manual",
+    "is_mandatory": true,
+    "course": null,
+    "state": null
+  }
+},
+{
+  "model": "scholarships.eligibilitycriteria",
+  "pk": 45,
+  "fields": {
+    "scholarship": 9,
+    "criteria_name": "Eligible undergraduate programme in an agricultural university outside the student's domicile state",
+    "criteria_type": "manual",
+    "comparison_operator": "manual",
+    "is_mandatory": true,
+    "course": null,
+    "state": null
+  }
+},
+{
+  "model": "scholarships.eligibilitycriteria",
+  "pk": 46,
+  "fields": {
+    "scholarship": 9,
+    "criteria_name": "Admission through the relevant ICAR all-India quota process",
+    "criteria_type": "manual",
+    "comparison_operator": "manual",
+    "is_mandatory": true,
+    "course": null,
+    "state": null
+  }
+},
+{
+  "model": "scholarships.eligibilitycriteria",
+  "pk": 47,
+  "fields": {
+    "scholarship": 9,
+    "criteria_name": "Meet ICAR academic progression, attendance and conduct requirements",
+    "criteria_type": "manual",
+    "comparison_operator": "manual",
+    "is_mandatory": true,
+    "course": null,
+    "state": null
+  }
+},
+{
+  "model": "scholarships.eligibilitycriteria",
+  "pk": 48,
+  "fields": {
+    "scholarship": 9,
+    "criteria_name": "No concurrent incompatible scholarship",
+    "criteria_type": "manual",
+    "comparison_operator": "manual",
+    "is_mandatory": true,
+    "course": null,
+    "state": null
+  }
+},
+{
+  "model": "scholarships.eligibilitycriteria",
+  "pk": 49,
+  "fields": {
+    "scholarship": 10,
+    "criteria_name": "Eligible agricultural postgraduate programme through ICAR all-India quota",
+    "criteria_type": "manual",
+    "comparison_operator": "manual",
+    "is_mandatory": true,
+    "course": null,
+    "state": null
+  }
+},
+{
+  "model": "scholarships.eligibilitycriteria",
+  "pk": 50,
+  "fields": {
+    "scholarship": 10,
+    "criteria_name": "Meet category-specific ICAR admission and merit requirements",
+    "criteria_type": "manual",
+    "comparison_operator": "manual",
+    "is_mandatory": true,
+    "course": null,
+    "state": null
+  }
+},
+{
+  "model": "scholarships.eligibilitycriteria",
+  "pk": 51,
+  "fields": {
+    "scholarship": 10,
+    "criteria_name": "Maintain academic progress and observe award conditions",
+    "criteria_type": "manual",
+    "comparison_operator": "manual",
+    "is_mandatory": true,
+    "course": null,
+    "state": null
+  }
+},
+{
+  "model": "scholarships.eligibilitycriteria",
+  "pk": 52,
+  "fields": {
+    "scholarship": 10,
+    "criteria_name": "No concurrent incompatible award",
+    "criteria_type": "manual",
+    "comparison_operator": "manual",
+    "is_mandatory": true,
+    "course": null,
+    "state": null
+  }
+},
+{
+  "model": "scholarships.eligibilitycriteria",
+  "pk": 53,
+  "fields": {
+    "scholarship": 11,
+    "criteria_name": "Eligible postgraduate programme in an agricultural university outside the student's domicile state",
+    "criteria_type": "manual",
+    "comparison_operator": "manual",
+    "is_mandatory": true,
+    "course": null,
+    "state": null
+  }
+},
+{
+  "model": "scholarships.eligibilitycriteria",
+  "pk": 54,
+  "fields": {
+    "scholarship": 11,
+    "criteria_name": "Admission through the relevant ICAR all-India quota process",
+    "criteria_type": "manual",
+    "comparison_operator": "manual",
+    "is_mandatory": true,
+    "course": null,
+    "state": null
+  }
+},
+{
+  "model": "scholarships.eligibilitycriteria",
+  "pk": 55,
+  "fields": {
+    "scholarship": 11,
+    "criteria_name": "Meet ICAR academic progression, attendance and conduct requirements",
+    "criteria_type": "manual",
+    "comparison_operator": "manual",
+    "is_mandatory": true,
+    "course": null,
+    "state": null
+  }
+},
+{
+  "model": "scholarships.eligibilitycriteria",
+  "pk": 56,
+  "fields": {
+    "scholarship": 11,
+    "criteria_name": "No concurrent incompatible scholarship",
+    "criteria_type": "manual",
+    "comparison_operator": "manual",
+    "is_mandatory": true,
+    "course": null,
+    "state": null
+  }
+},
+{
+  "model": "scholarships.eligibilitycriteria",
+  "pk": 57,
+  "fields": {
+    "scholarship": 12,
+    "criteria_name": "Indian national with benchmark disability of at least 40 percent",
+    "criteria_type": "manual",
+    "comparison_operator": "manual",
+    "is_mandatory": true,
+    "course": null,
+    "state": null
+  }
+},
+{
+  "model": "scholarships.eligibilitycriteria",
+  "pk": 58,
+  "fields": {
+    "scholarship": 12,
+    "criteria_name": "Meet current UDID and Aadhaar verification requirements",
+    "criteria_type": "manual",
+    "comparison_operator": "manual",
+    "is_mandatory": true,
+    "course": null,
+    "state": null
+  }
+},
+{
+  "model": "scholarships.eligibilitycriteria",
+  "pk": 59,
+  "fields": {
+    "scholarship": 12,
+    "criteria_name": "Family eligibility limits apply, with specified twin exception",
+    "criteria_type": "manual",
+    "comparison_operator": "manual",
+    "is_mandatory": true,
+    "course": null,
+    "state": null
+  }
+},
+{
+  "model": "scholarships.eligibilitycriteria",
+  "pk": 60,
+  "fields": {
+    "scholarship": 12,
+    "criteria_name": "No concurrent incompatible scholarship",
+    "criteria_type": "manual",
+    "comparison_operator": "manual",
+    "is_mandatory": true,
+    "course": null,
+    "state": null
+  }
+},
+{
+  "model": "scholarships.eligibilitycriteria",
+  "pk": 61,
+  "fields": {
+    "scholarship": 12,
+    "criteria_name": "Recognized regular higher education at a notified institution",
+    "criteria_type": "manual",
+    "comparison_operator": "manual",
+    "is_mandatory": true,
+    "course": null,
+    "state": null
+  }
+},
+{
+  "model": "scholarships.eligibilitycriteria",
+  "pk": 62,
+  "fields": {
+    "scholarship": 13,
+    "criteria_name": "Indian national with benchmark disability of at least 40 percent",
+    "criteria_type": "manual",
+    "comparison_operator": "manual",
+    "is_mandatory": true,
+    "course": null,
+    "state": null
+  }
+},
+{
+  "model": "scholarships.eligibilitycriteria",
+  "pk": 63,
+  "fields": {
+    "scholarship": 13,
+    "criteria_name": "Meet current UDID and Aadhaar verification requirements",
+    "criteria_type": "manual",
+    "comparison_operator": "manual",
+    "is_mandatory": true,
+    "course": null,
+    "state": null
+  }
+},
+{
+  "model": "scholarships.eligibilitycriteria",
+  "pk": 64,
+  "fields": {
+    "scholarship": 13,
+    "criteria_name": "Family eligibility limits apply, with specified twin exception",
+    "criteria_type": "manual",
+    "comparison_operator": "manual",
+    "is_mandatory": true,
+    "course": null,
+    "state": null
+  }
+},
+{
+  "model": "scholarships.eligibilitycriteria",
+  "pk": 65,
+  "fields": {
+    "scholarship": 13,
+    "criteria_name": "No concurrent incompatible scholarship",
+    "criteria_type": "manual",
+    "comparison_operator": "manual",
+    "is_mandatory": true,
+    "course": null,
+    "state": null
+  }
+},
+{
+  "model": "scholarships.eligibilitycriteria",
+  "pk": 66,
+  "fields": {
+    "scholarship": 13,
+    "criteria_name": "Eligible recognized post-matric programme, through applicable master's level",
+    "criteria_type": "manual",
+    "comparison_operator": "manual",
+    "is_mandatory": true,
+    "course": null,
+    "state": null
+  }
+},
+{
+  "model": "scholarships.eligibilitycriteria",
+  "pk": 67,
+  "fields": {
+    "scholarship": 14,
+    "criteria_name": "Fresh applicant must meet the relevant Class 12 board percentile cutoff",
+    "criteria_type": "manual",
+    "comparison_operator": "manual",
+    "is_mandatory": true,
+    "course": null,
+    "state": null
+  }
+},
+{
+  "model": "scholarships.eligibilitycriteria",
+  "pk": 68,
+  "fields": {
+    "scholarship": 14,
+    "criteria_name": "Regular recognized degree, not diploma or distance learning",
+    "criteria_type": "manual",
+    "comparison_operator": "manual",
+    "is_mandatory": true,
+    "course": null,
+    "state": null
+  }
+},
+{
+  "model": "scholarships.eligibilitycriteria",
+  "pk": 69,
+  "fields": {
+    "scholarship": 14,
+    "criteria_name": "No concurrent scholarship or fee reimbursement prohibited by scheme",
+    "criteria_type": "manual",
+    "comparison_operator": "manual",
+    "is_mandatory": true,
+    "course": null,
+    "state": null
+  }
+},
+{
+  "model": "scholarships.eligibilitycriteria",
+  "pk": 70,
+  "fields": {
+    "scholarship": 14,
+    "criteria_name": "Renewal requires applicable marks and attendance thresholds",
+    "criteria_type": "manual",
+    "comparison_operator": "manual",
+    "is_mandatory": true,
+    "course": null,
+    "state": null
+  }
+},
+{
+  "model": "scholarships.eligibilitycriteria",
+  "pk": 71,
+  "fields": {
+    "scholarship": 15,
+    "criteria_name": "Scheduled Tribe applicant",
+    "criteria_type": "manual",
+    "comparison_operator": "manual",
+    "is_mandatory": true,
+    "course": null,
+    "state": null
+  }
+},
+{
+  "model": "scholarships.eligibilitycriteria",
+  "pk": 72,
+  "fields": {
+    "scholarship": 15,
+    "criteria_name": "Admission to eligible notified institution and course",
+    "criteria_type": "manual",
+    "comparison_operator": "manual",
+    "is_mandatory": true,
+    "course": null,
+    "state": null
+  }
+},
+{
+  "model": "scholarships.eligibilitycriteria",
+  "pk": 73,
+  "fields": {
+    "scholarship": 15,
+    "criteria_name": "Annual family income generally up to INR 6 lakh, subject to applicable exceptions",
+    "criteria_type": "manual",
+    "comparison_operator": "manual",
+    "is_mandatory": true,
+    "course": null,
+    "state": null
+  }
+},
+{
+  "model": "scholarships.eligibilitycriteria",
+  "pk": 74,
+  "fields": {
+    "scholarship": 15,
+    "criteria_name": "No incompatible concurrent scholarship; management quota restrictions apply",
+    "criteria_type": "manual",
+    "comparison_operator": "manual",
+    "is_mandatory": true,
+    "course": null,
+    "state": null
+  }
+},
+{
+  "model": "scholarships.eligibilitycriteria",
+  "pk": 75,
+  "fields": {
+    "scholarship": 16,
+    "criteria_name": "Maharashtra domicile",
+    "criteria_type": "state",
+    "comparison_operator": "==",
+    "is_mandatory": true,
+    "course": null,
+    "state": "Maharashtra"
+  }
+},
+{
+  "model": "scholarships.eligibilitycriteria",
+  "pk": 76,
+  "fields": {
+    "scholarship": 16,
+    "criteria_name": "Confirm applicable reserved category with competent authority",
+    "criteria_type": "manual",
+    "comparison_operator": "manual",
+    "is_mandatory": true,
+    "course": null,
+    "state": null
+  }
+},
+{
+  "model": "scholarships.eligibilitycriteria",
+  "pk": 77,
+  "fields": {
+    "scholarship": 16,
+    "criteria_name": "Annual family income up to INR 250000",
+    "criteria_type": "manual",
+    "comparison_operator": "manual",
+    "is_mandatory": true,
+    "course": null,
+    "state": null
+  }
+},
+{
+  "model": "scholarships.eligibilitycriteria",
+  "pk": 78,
+  "fields": {
+    "scholarship": 16,
+    "criteria_name": "Admission to an eligible recognized post-matric course",
+    "criteria_type": "manual",
+    "comparison_operator": "manual",
+    "is_mandatory": true,
+    "course": null,
+    "state": null
+  }
+},
+{
+  "model": "scholarships.eligibilitycriteria",
+  "pk": 79,
+  "fields": {
+    "scholarship": 16,
+    "criteria_name": "Meet fresh admission and applicable course requirements",
+    "criteria_type": "manual",
+    "comparison_operator": "manual",
+    "is_mandatory": true,
+    "course": null,
+    "state": null
+  }
+},
+{
+  "model": "scholarships.eligibilitycriteria",
+  "pk": 80,
+  "fields": {
+    "scholarship": 16,
+    "criteria_name": "No concurrent incompatible scholarship",
+    "criteria_type": "manual",
+    "comparison_operator": "manual",
+    "is_mandatory": true,
+    "course": null,
+    "state": null
+  }
+},
+{
+  "model": "scholarships.requireddocument",
+  "pk": 1,
+  "fields": {
+    "scholarship": 1,
+    "document_name": "Class 10 marksheet",
+    "description": "Qualifying education record.",
+    "is_mandatory": true
+  }
+},
+{
+  "model": "scholarships.requireddocument",
+  "pk": 2,
+  "fields": {
+    "scholarship": 1,
+    "document_name": "Class 12 or equivalent marksheet",
+    "description": "Provide the entry qualification relevant to the admission route.",
+    "is_mandatory": false
+  }
+},
+{
+  "model": "scholarships.requireddocument",
+  "pk": 3,
+  "fields": {
+    "scholarship": 1,
+    "document_name": "Bonafide certificate",
+    "description": "Certificate from the institution establishing enrolment.",
+    "is_mandatory": true
+  }
+},
+{
+  "model": "scholarships.requireddocument",
+  "pk": 4,
+  "fields": {
+    "scholarship": 1,
+    "document_name": "Family income certificate",
+    "description": "Provide where the scheme requires household income proof.",
+    "is_mandatory": false
+  }
+},
+{
+  "model": "scholarships.requireddocument",
+  "pk": 5,
+  "fields": {
+    "scholarship": 1,
+    "document_name": "Category certificate",
+    "description": "If the applicant claims a reserved category.",
+    "is_mandatory": false
+  }
+},
+{
+  "model": "scholarships.requireddocument",
+  "pk": 6,
+  "fields": {
+    "scholarship": 1,
+    "document_name": "Promotion certificate",
+    "description": "For renewal, proof of progression to the next year.",
+    "is_mandatory": false
+  }
+},
+{
+  "model": "scholarships.requireddocument",
+  "pk": 7,
+  "fields": {
+    "scholarship": 1,
+    "document_name": "Proof of qualifying family circumstance",
+    "description": "Applicable death, orphan, martyr, medical or disability evidence as specified for the applicant's situation.",
+    "is_mandatory": true
+  }
+},
+{
+  "model": "scholarships.requireddocument",
+  "pk": 8,
+  "fields": {
+    "scholarship": 2,
+    "document_name": "Class 10 marksheet",
+    "description": "Qualifying education record.",
+    "is_mandatory": true
+  }
+},
+{
+  "model": "scholarships.requireddocument",
+  "pk": 9,
+  "fields": {
+    "scholarship": 2,
+    "document_name": "Class 12 or equivalent marksheet",
+    "description": "Provide the entry qualification relevant to the admission route.",
+    "is_mandatory": false
+  }
+},
+{
+  "model": "scholarships.requireddocument",
+  "pk": 10,
+  "fields": {
+    "scholarship": 2,
+    "document_name": "Bonafide certificate",
+    "description": "Certificate from the institution establishing enrolment.",
+    "is_mandatory": true
+  }
+},
+{
+  "model": "scholarships.requireddocument",
+  "pk": 11,
+  "fields": {
+    "scholarship": 2,
+    "document_name": "Family income certificate",
+    "description": "Income proof issued by the competent authority.",
+    "is_mandatory": true
+  }
+},
+{
+  "model": "scholarships.requireddocument",
+  "pk": 12,
+  "fields": {
+    "scholarship": 2,
+    "document_name": "Category certificate",
+    "description": "If the applicant claims a reserved category.",
+    "is_mandatory": false
+  }
+},
+{
+  "model": "scholarships.requireddocument",
+  "pk": 13,
+  "fields": {
+    "scholarship": 2,
+    "document_name": "Promotion certificate",
+    "description": "For renewal, proof of progression to the next year.",
+    "is_mandatory": false
+  }
+},
+{
+  "model": "scholarships.requireddocument",
+  "pk": 14,
+  "fields": {
+    "scholarship": 2,
+    "document_name": "Parent declaration",
+    "description": "Declaration covering family eligibility and number of girls.",
+    "is_mandatory": true
+  }
+},
+{
+  "model": "scholarships.requireddocument",
+  "pk": 15,
+  "fields": {
+    "scholarship": 3,
+    "document_name": "Class 10 marksheet",
+    "description": "Qualifying education record.",
+    "is_mandatory": true
+  }
+},
+{
+  "model": "scholarships.requireddocument",
+  "pk": 16,
+  "fields": {
+    "scholarship": 3,
+    "document_name": "Lateral-entry qualification",
+    "description": "Provide the entry qualification relevant to the admission route.",
+    "is_mandatory": false
+  }
+},
+{
+  "model": "scholarships.requireddocument",
+  "pk": 17,
+  "fields": {
+    "scholarship": 3,
+    "document_name": "Bonafide certificate",
+    "description": "Certificate from the institution establishing enrolment.",
+    "is_mandatory": true
+  }
+},
+{
+  "model": "scholarships.requireddocument",
+  "pk": 18,
+  "fields": {
+    "scholarship": 3,
+    "document_name": "Family income certificate",
+    "description": "Income proof issued by the competent authority.",
+    "is_mandatory": true
+  }
+},
+{
+  "model": "scholarships.requireddocument",
+  "pk": 19,
+  "fields": {
+    "scholarship": 3,
+    "document_name": "Category certificate",
+    "description": "If the applicant claims a reserved category.",
+    "is_mandatory": false
+  }
+},
+{
+  "model": "scholarships.requireddocument",
+  "pk": 20,
+  "fields": {
+    "scholarship": 3,
+    "document_name": "Promotion certificate",
+    "description": "For renewal, proof of progression to the next year.",
+    "is_mandatory": false
+  }
+},
+{
+  "model": "scholarships.requireddocument",
+  "pk": 21,
+  "fields": {
+    "scholarship": 3,
+    "document_name": "Parent declaration",
+    "description": "Declaration covering family eligibility and number of girls.",
+    "is_mandatory": true
+  }
+},
+{
+  "model": "scholarships.requireddocument",
+  "pk": 22,
+  "fields": {
+    "scholarship": 4,
+    "document_name": "Class 10 marksheet",
+    "description": "Qualifying education record.",
+    "is_mandatory": true
+  }
+},
+{
+  "model": "scholarships.requireddocument",
+  "pk": 23,
+  "fields": {
+    "scholarship": 4,
+    "document_name": "Lateral-entry qualification",
+    "description": "Provide the entry qualification relevant to the admission route.",
+    "is_mandatory": false
+  }
+},
+{
+  "model": "scholarships.requireddocument",
+  "pk": 24,
+  "fields": {
+    "scholarship": 4,
+    "document_name": "Bonafide certificate",
+    "description": "Certificate from the institution establishing enrolment.",
+    "is_mandatory": true
+  }
+},
+{
+  "model": "scholarships.requireddocument",
+  "pk": 25,
+  "fields": {
+    "scholarship": 4,
+    "document_name": "Family income certificate",
+    "description": "Income proof issued by the competent authority.",
+    "is_mandatory": true
+  }
+},
+{
+  "model": "scholarships.requireddocument",
+  "pk": 26,
+  "fields": {
+    "scholarship": 4,
+    "document_name": "Category certificate",
+    "description": "If the applicant claims a reserved category.",
+    "is_mandatory": false
+  }
+},
+{
+  "model": "scholarships.requireddocument",
+  "pk": 27,
+  "fields": {
+    "scholarship": 4,
+    "document_name": "Promotion certificate",
+    "description": "For renewal, proof of progression to the next year.",
+    "is_mandatory": false
+  }
+},
+{
+  "model": "scholarships.requireddocument",
+  "pk": 28,
+  "fields": {
+    "scholarship": 4,
+    "document_name": "Disability certificate",
+    "description": "Valid certificate from competent authority showing qualifying disability.",
+    "is_mandatory": true
+  }
+},
+{
+  "model": "scholarships.requireddocument",
+  "pk": 29,
+  "fields": {
+    "scholarship": 5,
+    "document_name": "Class 10 marksheet",
+    "description": "Qualifying education record.",
+    "is_mandatory": true
+  }
+},
+{
+  "model": "scholarships.requireddocument",
+  "pk": 30,
+  "fields": {
+    "scholarship": 5,
+    "document_name": "Class 12 or equivalent marksheet",
+    "description": "Provide the entry qualification relevant to the admission route.",
+    "is_mandatory": false
+  }
+},
+{
+  "model": "scholarships.requireddocument",
+  "pk": 31,
+  "fields": {
+    "scholarship": 5,
+    "document_name": "Bonafide certificate",
+    "description": "Certificate from the institution establishing enrolment.",
+    "is_mandatory": true
+  }
+},
+{
+  "model": "scholarships.requireddocument",
+  "pk": 32,
+  "fields": {
+    "scholarship": 5,
+    "document_name": "Family income certificate",
+    "description": "Income proof issued by the competent authority.",
+    "is_mandatory": true
+  }
+},
+{
+  "model": "scholarships.requireddocument",
+  "pk": 33,
+  "fields": {
+    "scholarship": 5,
+    "document_name": "Category certificate",
+    "description": "If the applicant claims a reserved category.",
+    "is_mandatory": false
+  }
+},
+{
+  "model": "scholarships.requireddocument",
+  "pk": 34,
+  "fields": {
+    "scholarship": 5,
+    "document_name": "Promotion certificate",
+    "description": "For renewal, proof of progression to the next year.",
+    "is_mandatory": false
+  }
+},
+{
+  "model": "scholarships.requireddocument",
+  "pk": 35,
+  "fields": {
+    "scholarship": 5,
+    "document_name": "Disability certificate",
+    "description": "Valid certificate from competent authority showing qualifying disability.",
+    "is_mandatory": true
+  }
+},
+{
+  "model": "scholarships.requireddocument",
+  "pk": 36,
+  "fields": {
+    "scholarship": 6,
+    "document_name": "Class 10 marksheet",
+    "description": "Qualifying education record.",
+    "is_mandatory": true
+  }
+},
+{
+  "model": "scholarships.requireddocument",
+  "pk": 37,
+  "fields": {
+    "scholarship": 6,
+    "document_name": "Lateral-entry qualification",
+    "description": "Provide the entry qualification relevant to the admission route.",
+    "is_mandatory": false
+  }
+},
+{
+  "model": "scholarships.requireddocument",
+  "pk": 38,
+  "fields": {
+    "scholarship": 6,
+    "document_name": "Bonafide certificate",
+    "description": "Certificate from the institution establishing enrolment.",
+    "is_mandatory": true
+  }
+},
+{
+  "model": "scholarships.requireddocument",
+  "pk": 39,
+  "fields": {
+    "scholarship": 6,
+    "document_name": "Family income certificate",
+    "description": "Provide where the scheme requires household income proof.",
+    "is_mandatory": false
+  }
+},
+{
+  "model": "scholarships.requireddocument",
+  "pk": 40,
+  "fields": {
+    "scholarship": 6,
+    "document_name": "Category certificate",
+    "description": "If the applicant claims a reserved category.",
+    "is_mandatory": false
+  }
+},
+{
+  "model": "scholarships.requireddocument",
+  "pk": 41,
+  "fields": {
+    "scholarship": 6,
+    "document_name": "Promotion certificate",
+    "description": "For renewal, proof of progression to the next year.",
+    "is_mandatory": false
+  }
+},
+{
+  "model": "scholarships.requireddocument",
+  "pk": 42,
+  "fields": {
+    "scholarship": 6,
+    "document_name": "Proof of qualifying family circumstance",
+    "description": "Applicable death, orphan, martyr, medical or disability evidence as specified for the applicant's situation.",
+    "is_mandatory": true
+  }
+},
+{
+  "model": "scholarships.requireddocument",
+  "pk": 43,
+  "fields": {
+    "scholarship": 7,
+    "document_name": "NER domicile certificate",
+    "description": "Proof of domicile; submit as requested for institutional verification.",
+    "is_mandatory": true
+  }
+},
+{
+  "model": "scholarships.requireddocument",
+  "pk": 44,
+  "fields": {
+    "scholarship": 7,
+    "document_name": "Class 12 qualification record",
+    "description": "Evidence of qualifying examination for institutional review.",
+    "is_mandatory": true
+  }
+},
+{
+  "model": "scholarships.requireddocument",
+  "pk": 45,
+  "fields": {
+    "scholarship": 7,
+    "document_name": "Income certificate",
+    "description": "Proof of family income for institutional verification.",
+    "is_mandatory": true
+  }
+},
+{
+  "model": "scholarships.requireddocument",
+  "pk": 46,
+  "fields": {
+    "scholarship": 7,
+    "document_name": "Institution verification",
+    "description": "Institution verifies supporting records; follow official submission procedure.",
+    "is_mandatory": false
+  }
+},
+{
+  "model": "scholarships.requireddocument",
+  "pk": 47,
+  "fields": {
+    "scholarship": 8,
+    "document_name": "Institution verification certificate",
+    "description": "The institution verifies documents and submits its certificate; not a student-upload requirement.",
+    "is_mandatory": false
+  }
+},
+{
+  "model": "scholarships.requireddocument",
+  "pk": 48,
+  "fields": {
+    "scholarship": 9,
+    "document_name": "ICAR allotment or award evidence",
+    "description": "May be required for disbursement or institutional verification; follow ICAR/NSP instructions.",
+    "is_mandatory": false
+  }
+},
+{
+  "model": "scholarships.requireddocument",
+  "pk": 49,
+  "fields": {
+    "scholarship": 10,
+    "document_name": "ICAR award or allotment evidence",
+    "description": "If requested during disbursement or institutional verification.",
+    "is_mandatory": false
+  }
+},
+{
+  "model": "scholarships.requireddocument",
+  "pk": 50,
+  "fields": {
+    "scholarship": 11,
+    "document_name": "ICAR allotment or award evidence",
+    "description": "May be required for disbursement or institutional verification; follow ICAR/NSP instructions.",
+    "is_mandatory": false
+  }
+},
+{
+  "model": "scholarships.requireddocument",
+  "pk": 51,
+  "fields": {
+    "scholarship": 12,
+    "document_name": "Photograph",
+    "description": "Applicant photograph.",
+    "is_mandatory": true
+  }
+},
+{
+  "model": "scholarships.requireddocument",
+  "pk": 52,
+  "fields": {
+    "scholarship": 12,
+    "document_name": "Age proof",
+    "description": "Official proof of date of birth.",
+    "is_mandatory": true
+  }
+},
+{
+  "model": "scholarships.requireddocument",
+  "pk": 53,
+  "fields": {
+    "scholarship": 12,
+    "document_name": "Disability certificate",
+    "description": "Valid proof of benchmark disability; follow current UDID requirements.",
+    "is_mandatory": true
+  }
+},
+{
+  "model": "scholarships.requireddocument",
+  "pk": 54,
+  "fields": {
+    "scholarship": 12,
+    "document_name": "Family income certificate",
+    "description": "Proof from the competent authority.",
+    "is_mandatory": true
+  }
+},
+{
+  "model": "scholarships.requireddocument",
+  "pk": 55,
+  "fields": {
+    "scholarship": 12,
+    "document_name": "Fee receipt",
+    "description": "Evidence of applicable course fees.",
+    "is_mandatory": false
+  }
+},
+{
+  "model": "scholarships.requireddocument",
+  "pk": 56,
+  "fields": {
+    "scholarship": 12,
+    "document_name": "Previous qualification marksheet",
+    "description": "Evidence of qualifying education.",
+    "is_mandatory": true
+  }
+},
+{
+  "model": "scholarships.requireddocument",
+  "pk": 57,
+  "fields": {
+    "scholarship": 13,
+    "document_name": "Photograph",
+    "description": "Applicant photograph.",
+    "is_mandatory": true
+  }
+},
+{
+  "model": "scholarships.requireddocument",
+  "pk": 58,
+  "fields": {
+    "scholarship": 13,
+    "document_name": "Age proof",
+    "description": "Official proof of date of birth.",
+    "is_mandatory": true
+  }
+},
+{
+  "model": "scholarships.requireddocument",
+  "pk": 59,
+  "fields": {
+    "scholarship": 13,
+    "document_name": "Disability certificate",
+    "description": "Valid proof of benchmark disability; follow current UDID requirements.",
+    "is_mandatory": true
+  }
+},
+{
+  "model": "scholarships.requireddocument",
+  "pk": 60,
+  "fields": {
+    "scholarship": 13,
+    "document_name": "Family income certificate",
+    "description": "Proof from the competent authority.",
+    "is_mandatory": true
+  }
+},
+{
+  "model": "scholarships.requireddocument",
+  "pk": 61,
+  "fields": {
+    "scholarship": 13,
+    "document_name": "Fee receipt",
+    "description": "Evidence of applicable course fees.",
+    "is_mandatory": false
+  }
+},
+{
+  "model": "scholarships.requireddocument",
+  "pk": 62,
+  "fields": {
+    "scholarship": 13,
+    "document_name": "Previous qualification marksheet",
+    "description": "Evidence of qualifying education.",
+    "is_mandatory": true
+  }
+},
+{
+  "model": "scholarships.requireddocument",
+  "pk": 63,
+  "fields": {
+    "scholarship": 14,
+    "document_name": "Class 12 marksheet",
+    "description": "Fresh award qualifying examination record.",
+    "is_mandatory": true
+  }
+},
+{
+  "model": "scholarships.requireddocument",
+  "pk": 64,
+  "fields": {
+    "scholarship": 14,
+    "document_name": "Family income certificate",
+    "description": "Proof of income for fresh application.",
+    "is_mandatory": true
+  }
+},
+{
+  "model": "scholarships.requireddocument",
+  "pk": 65,
+  "fields": {
+    "scholarship": 14,
+    "document_name": "Category or disability certificate",
+    "description": "Where applicable.",
+    "is_mandatory": false
+  }
+},
+{
+  "model": "scholarships.requireddocument",
+  "pk": 66,
+  "fields": {
+    "scholarship": 14,
+    "document_name": "Previous-year marksheet",
+    "description": "For renewal applications.",
+    "is_mandatory": false
+  }
+},
+{
+  "model": "scholarships.requireddocument",
+  "pk": 67,
+  "fields": {
+    "scholarship": 15,
+    "document_name": "ST caste certificate",
+    "description": "Official caste proof, including applicable PVTG status.",
+    "is_mandatory": true
+  }
+},
+{
+  "model": "scholarships.requireddocument",
+  "pk": 68,
+  "fields": {
+    "scholarship": 15,
+    "document_name": "Family income certificate",
+    "description": "Fresh applicants where required under the scheme.",
+    "is_mandatory": false
+  }
+},
+{
+  "model": "scholarships.requireddocument",
+  "pk": 69,
+  "fields": {
+    "scholarship": 15,
+    "document_name": "Fee receipt",
+    "description": "Proof of admissible education fees.",
+    "is_mandatory": true
+  }
+},
+{
+  "model": "scholarships.requireddocument",
+  "pk": 70,
+  "fields": {
+    "scholarship": 15,
+    "document_name": "Bank passbook",
+    "description": "Bank account evidence in the prescribed form.",
+    "is_mandatory": true
+  }
+},
+{
+  "model": "scholarships.requireddocument",
+  "pk": 71,
+  "fields": {
+    "scholarship": 15,
+    "document_name": "Qualifying examination marksheet",
+    "description": "Evidence of prior qualification.",
+    "is_mandatory": true
+  }
+},
+{
+  "model": "scholarships.requireddocument",
+  "pk": 72,
+  "fields": {
+    "scholarship": 15,
+    "document_name": "Bonafide certificate",
+    "description": "Proof of enrolment from the institution.",
+    "is_mandatory": true
+  }
+},
+{
+  "model": "scholarships.requireddocument",
+  "pk": 73,
+  "fields": {
+    "scholarship": 16,
+    "document_name": "Previous qualification marksheet",
+    "description": "Relevant academic qualification record",
+    "is_mandatory": true
+  }
+},
+{
+  "model": "scholarships.requireddocument",
+  "pk": 74,
+  "fields": {
+    "scholarship": 16,
+    "document_name": "Caste certificate",
+    "description": "Certificate issued by competent authority, as applicable",
+    "is_mandatory": true
+  }
+},
+{
+  "model": "scholarships.requireddocument",
+  "pk": 75,
+  "fields": {
+    "scholarship": 16,
+    "document_name": "Income certificate",
+    "description": "Annual family income proof",
+    "is_mandatory": true
+  }
+},
+{
+  "model": "scholarships.requireddocument",
+  "pk": 76,
+  "fields": {
+    "scholarship": 16,
+    "document_name": "Caste validity certificate",
+    "description": "Where required for the category and course",
+    "is_mandatory": false
+  }
+},
+{
+  "model": "scholarships.requireddocument",
+  "pk": 77,
+  "fields": {
+    "scholarship": 16,
+    "document_name": "CAP admission evidence",
+    "description": "Where applicable to the course",
+    "is_mandatory": false
+  }
+},
+{
+  "model": "scholarships.requireddocument",
+  "pk": 78,
+  "fields": {
+    "scholarship": 16,
+    "document_name": "Non-availment of stipend letter",
+    "description": "Where required by the institution",
+    "is_mandatory": false
+  }
+},
+{
+  "model": "scholarships.requireddocument",
+  "pk": 79,
+  "fields": {
+    "scholarship": 16,
+    "document_name": "Death certificate",
+    "description": "If required for the applicable family circumstances",
+    "is_mandatory": false
+  }
+}
+]

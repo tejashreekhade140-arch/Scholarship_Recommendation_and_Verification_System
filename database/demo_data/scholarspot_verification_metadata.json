@@ -94,5 +94,17 @@
     "verification_status": "Verified",
     "source_url": "https://scholarships.gov.in/allschemesdomicile?stateidschems=77",
     "verified_at": "2026-12-30T12:12:00Z"
+  },
+  {
+    "scholarship_id": 18,
+    "verification_status": "Verified",
+    "source_url": "https://www.vidyasaarathi.co.in/Vidyasaarathi/resources/35/1821_2.html",
+    "verified_at": "2026-12-31T15:47:51.682Z"
+  },
+  {
+    "scholarship_id": 19,
+    "verification_status": "Verified",
+    "source_url": "https://www.vidyasaarathi.co.in/Vidyasaarathi/resources/35/1820_2.html",
+    "verified_at": "2026-12-31T15:53:07.324Z"
   }
 ]

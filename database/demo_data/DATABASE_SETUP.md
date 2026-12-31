@@ -2,14 +2,14 @@
 
 Project: Scholarship Recommendation and Eligibility Verification System
 Backend: Django REST Framework + MySQL
-Dataset snapshot: 30 December 2026
+Dataset snapshot: 31 December 2026
 
 ## 1. What is included
 
 | File | Purpose |
 |---|---|
-| scholarspot_public_scholarships.json | Django UTF-8 fixture: 16 scholarships, 80 eligibility criteria and 79 required-document entries (175 objects) |
-| scholarspot_verification_metadata.json | 16 source/verification metadata entries: 14 historically Pending, 2 historically Verified |
+| scholarspot_public_scholarships.json | Django UTF-8 fixture: 18 scholarships, 93 eligibility criteria and 99 required-document entries (210 objects) |
+| scholarspot_verification_metadata.json | 18 source/verification metadata entries: 14 historically Pending, 4 historically Verified |
 | restore_verification_metadata.py | Restores official source metadata as new Pending reviews linked to a locally created admin |
 | DATABASE_SETUP.md | This guide |
 
@@ -90,7 +90,7 @@ Confirm the records:
 .\venv\Scripts\python.exe manage.py shell -c "from scholarships.models import Scholarship, EligibilityCriteria, RequiredDocument; print('Scholarships:',Scholarship.objects.count()); print('Criteria:',EligibilityCriteria.objects.count()); print('Documents:',RequiredDocument.objects.count())"
 ```
 
-Expected: 16, 80 and 79.
+Expected: 18, 93 and 99.
 
 If Windows exports a fixture that cannot be loaded due to encoding, regenerate it with Python's UTF-8 mode in the authorized source database (not the empty target):
 
@@ -117,7 +117,7 @@ $env:SCHOLARSPOT_RESTORE_ADMIN_EMAIL = "your-local-admin-email@example.com"
 
 Replace the example email with your actual newly created administrator email.
 
-Expected for a fresh restore: 16 new Pending verification records. The helper allows only the `scholarspot_submission` and `scholarspot_restorecheck` schemas, and it leaves existing verification records unchanged on repeated execution.
+Expected for a fresh restore: 18 new Pending verification records. The helper allows only the `scholarspot_submission` and `scholarspot_restorecheck` schemas, and it leaves existing verification records unchanged on repeated execution.
 
 ### Publication rules
 
@@ -142,7 +142,7 @@ Use a locally registered test student. Create their student profile before testi
 
 ## 8. Results and limitations
 
-On the developer's Windows/MySQL environment, loading the public fixture into a distinct restore-check database reproduced the 16 scholarship, 80 criteria and 79 document counts. The source-metadata restoration process intentionally retains Pending status. The new helper was tested against the copied Django models in an isolated test database: it rejects a non-MySQL target, preserves Pending status, leaves existing reviews unchanged on repeat runs and rejects mismatched IDs. The metadata insertion logic was tested separately from the MySQL guard. Confirm the helper on the new local MySQL database before using it in a faculty demonstration.
+On the developer's Windows/MySQL environment, loading the public fixture into a distinct restore-check database reproduced the 16 scholarship, 80 criteria and 79 document counts. The source-metadata restoration process intentionally retains Pending status. The new helper was tested against the copied Django models in an isolated test database: it rejects a non-MySQL target, preserves Pending status, leaves existing reviews unchanged on repeat runs and rejects mismatched IDs. The metadata insertion logic was tested separately from the MySQL guard. On 31 December 2026, the updated fixture and metadata helper were successfully restored into the separate scholarspot_submission MySQL database: 18 scholarships, 93 eligibility criteria, 99 documents and 18 Pending verification records. Repeated execution created zero duplicate records. No scholarships were automatically published. The trusted HTTPS sources include scholarships.gov.in and www.vidyasaarathi.co.in.
 
 This is a sanitized setup, not a complete restoration of the live database. For full disaster recovery, use the private MySQL dump on an authorized isolated system and verify the restore separately.
 

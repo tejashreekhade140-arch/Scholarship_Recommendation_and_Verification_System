@@ -304,6 +304,44 @@
   }
 },
 {
+  "model": "scholarships.scholarship",
+  "pk": 18,
+  "fields": {
+    "scholarship_name": "Protean e-Gov Scholarship for Undergraduate Courses 2026-27",
+    "provider_name": "Protean eGov Technologies",
+    "description": "Up to INR 25000 for eligible undergraduate students. Family income must be strictly below INR 600000. Course specialization and other conditions apply.",
+    "applicable_category": "All",
+    "scholarship_status": "Active",
+    "amount": null,
+    "official_app_url": "https://www.vidyasaarathi.co.in/Vidyasaarathi/registration/1821/Protean-eGov-Technologies",
+    "deadline": "2027-01-04",
+    "academic_requirement": "At least 50 percent in applicable qualifying examinations and previous academic year as specified in the guidelines.",
+    "income_limit": "599999.99",
+    "eligible_course": "BCA, BE, BTech, B.E., B.Tech.",
+    "created_at": "2026-12-31T15:47:51.646Z",
+    "updated_at": "2026-12-31T15:50:41.566Z"
+  }
+},
+{
+  "model": "scholarships.scholarship",
+  "pk": 19,
+  "fields": {
+    "scholarship_name": "Protean e-Gov Scholarship for Postgraduate Courses 2026-27",
+    "provider_name": "Protean eGov Technologies",
+    "description": "Up to INR 30000 for eligible full-time postgraduate students. Annual family income must be strictly below INR 600000. Benefits depend on actual expenses and scheme rules.",
+    "applicable_category": "All",
+    "scholarship_status": "Active",
+    "amount": null,
+    "official_app_url": "https://www.vidyasaarathi.co.in/Vidyasaarathi/registration/1820/Protean-eGov-Technologies",
+    "deadline": "2027-01-04",
+    "academic_requirement": "Minimum 50 percent in applicable qualifying examinations and previous academic year.",
+    "income_limit": "599999.99",
+    "eligible_course": "MCA, M.C.A., MTech, M.Tech., M.Tech, MSc IT, M.Sc. (IT), MBA, MBA (IT), MBA (Tech)",
+    "created_at": "2026-12-31T15:53:07.303Z",
+    "updated_at": "2026-12-31T15:53:07.303Z"
+  }
+},
+{
   "model": "scholarships.eligibilitycriteria",
   "pk": 1,
   "fields": {
@@ -1344,6 +1382,175 @@
   }
 },
 {
+  "model": "scholarships.eligibilitycriteria",
+  "pk": 88,
+  "fields": {
+    "scholarship": 18,
+    "criteria_name": "Annual family income strictly below INR 600000",
+    "criteria_type": "manual",
+    "comparison_operator": "manual",
+    "is_mandatory": true,
+    "course": null,
+    "state": null
+  }
+},
+{
+  "model": "scholarships.eligibilitycriteria",
+  "pk": 89,
+  "fields": {
+    "scholarship": 18,
+    "criteria_name": "Full-time eligible undergraduate course",
+    "criteria_type": "manual",
+    "comparison_operator": "manual",
+    "is_mandatory": true,
+    "course": null,
+    "state": null
+  }
+},
+{
+  "model": "scholarships.eligibilitycriteria",
+  "pk": 90,
+  "fields": {
+    "scholarship": 18,
+    "criteria_name": "Eligible specialization as listed in provider guidelines",
+    "criteria_type": "manual",
+    "comparison_operator": "manual",
+    "is_mandatory": true,
+    "course": null,
+    "state": null
+  }
+},
+{
+  "model": "scholarships.eligibilitycriteria",
+  "pk": 91,
+  "fields": {
+    "scholarship": 18,
+    "criteria_name": "Minimum 50 percent in applicable qualifying and previous academic examinations",
+    "criteria_type": "manual",
+    "comparison_operator": "manual",
+    "is_mandatory": true,
+    "course": null,
+    "state": null
+  }
+},
+{
+  "model": "scholarships.eligibilitycriteria",
+  "pk": 92,
+  "fields": {
+    "scholarship": 18,
+    "criteria_name": "Applicant must not be a Protean employee or child of an employee",
+    "criteria_type": "manual",
+    "comparison_operator": "manual",
+    "is_mandatory": true,
+    "course": null,
+    "state": null
+  }
+},
+{
+  "model": "scholarships.eligibilitycriteria",
+  "pk": 93,
+  "fields": {
+    "scholarship": 18,
+    "criteria_name": "No concurrent scholarship funding from another provider",
+    "criteria_type": "manual",
+    "comparison_operator": "manual",
+    "is_mandatory": true,
+    "course": null,
+    "state": null
+  }
+},
+{
+  "model": "scholarships.eligibilitycriteria",
+  "pk": 94,
+  "fields": {
+    "scholarship": 18,
+    "criteria_name": "Active student bank account",
+    "criteria_type": "manual",
+    "comparison_operator": "manual",
+    "is_mandatory": true,
+    "course": null,
+    "state": null
+  }
+},
+{
+  "model": "scholarships.eligibilitycriteria",
+  "pk": 95,
+  "fields": {
+    "scholarship": 19,
+    "criteria_name": "Full-time eligible postgraduate course",
+    "criteria_type": "manual",
+    "comparison_operator": "manual",
+    "is_mandatory": true,
+    "course": null,
+    "state": null
+  }
+},
+{
+  "model": "scholarships.eligibilitycriteria",
+  "pk": 96,
+  "fields": {
+    "scholarship": 19,
+    "criteria_name": "Eligible IT or technical specialization according to provider guidelines",
+    "criteria_type": "manual",
+    "comparison_operator": "manual",
+    "is_mandatory": true,
+    "course": null,
+    "state": null
+  }
+},
+{
+  "model": "scholarships.eligibilitycriteria",
+  "pk": 97,
+  "fields": {
+    "scholarship": 19,
+    "criteria_name": "Minimum 50 percent in applicable qualifying and previous academic examinations",
+    "criteria_type": "manual",
+    "comparison_operator": "manual",
+    "is_mandatory": true,
+    "course": null,
+    "state": null
+  }
+},
+{
+  "model": "scholarships.eligibilitycriteria",
+  "pk": 98,
+  "fields": {
+    "scholarship": 19,
+    "criteria_name": "Applicant is not a Protean employee or child of an employee",
+    "criteria_type": "manual",
+    "comparison_operator": "manual",
+    "is_mandatory": true,
+    "course": null,
+    "state": null
+  }
+},
+{
+  "model": "scholarships.eligibilitycriteria",
+  "pk": 99,
+  "fields": {
+    "scholarship": 19,
+    "criteria_name": "No concurrent scholarship funding from another provider",
+    "criteria_type": "manual",
+    "comparison_operator": "manual",
+    "is_mandatory": true,
+    "course": null,
+    "state": null
+  }
+},
+{
+  "model": "scholarships.eligibilitycriteria",
+  "pk": 100,
+  "fields": {
+    "scholarship": 19,
+    "criteria_name": "Active student bank account",
+    "criteria_type": "manual",
+    "comparison_operator": "manual",
+    "is_mandatory": true,
+    "course": null,
+    "state": null
+  }
+},
+{
   "model": "scholarships.requireddocument",
   "pk": 1,
   "fields": {
@@ -2131,6 +2338,206 @@
     "document_name": "Death certificate",
     "description": "If required for the applicable family circumstances",
     "is_mandatory": false
+  }
+},
+{
+  "model": "scholarships.requireddocument",
+  "pk": 90,
+  "fields": {
+    "scholarship": 18,
+    "document_name": "Proof of address",
+    "description": "Submit according to the official Vidyasaarathi guidelines.",
+    "is_mandatory": true
+  }
+},
+{
+  "model": "scholarships.requireddocument",
+  "pk": 91,
+  "fields": {
+    "scholarship": 18,
+    "document_name": "Proof of identity",
+    "description": "Submit according to the official Vidyasaarathi guidelines.",
+    "is_mandatory": true
+  }
+},
+{
+  "model": "scholarships.requireddocument",
+  "pk": 92,
+  "fields": {
+    "scholarship": 18,
+    "document_name": "Class 12 marksheet",
+    "description": "Submit according to the official Vidyasaarathi guidelines.",
+    "is_mandatory": true
+  }
+},
+{
+  "model": "scholarships.requireddocument",
+  "pk": 93,
+  "fields": {
+    "scholarship": 18,
+    "document_name": "Previous academic marksheets",
+    "description": "Submit according to the official Vidyasaarathi guidelines.",
+    "is_mandatory": true
+  }
+},
+{
+  "model": "scholarships.requireddocument",
+  "pk": 94,
+  "fields": {
+    "scholarship": 18,
+    "document_name": "Admission confirmation letter",
+    "description": "Submit according to the official Vidyasaarathi guidelines.",
+    "is_mandatory": true
+  }
+},
+{
+  "model": "scholarships.requireddocument",
+  "pk": 95,
+  "fields": {
+    "scholarship": 18,
+    "document_name": "Previous year passing marksheet",
+    "description": "Submit according to the official Vidyasaarathi guidelines.",
+    "is_mandatory": true
+  }
+},
+{
+  "model": "scholarships.requireddocument",
+  "pk": 96,
+  "fields": {
+    "scholarship": 18,
+    "document_name": "Student bank passbook",
+    "description": "Submit according to the official Vidyasaarathi guidelines.",
+    "is_mandatory": true
+  }
+},
+{
+  "model": "scholarships.requireddocument",
+  "pk": 97,
+  "fields": {
+    "scholarship": 18,
+    "document_name": "College fee receipts",
+    "description": "Submit according to the official Vidyasaarathi guidelines.",
+    "is_mandatory": true
+  }
+},
+{
+  "model": "scholarships.requireddocument",
+  "pk": 98,
+  "fields": {
+    "scholarship": 18,
+    "document_name": "Latest income certificate",
+    "description": "Submit according to the official Vidyasaarathi guidelines.",
+    "is_mandatory": true
+  }
+},
+{
+  "model": "scholarships.requireddocument",
+  "pk": 99,
+  "fields": {
+    "scholarship": 18,
+    "document_name": "Bonafide certificate",
+    "description": "Submit according to the official Vidyasaarathi guidelines.",
+    "is_mandatory": true
+  }
+},
+{
+  "model": "scholarships.requireddocument",
+  "pk": 100,
+  "fields": {
+    "scholarship": 19,
+    "document_name": "Proof of address",
+    "description": "Submit through the official Vidyasaarathi portal.",
+    "is_mandatory": true
+  }
+},
+{
+  "model": "scholarships.requireddocument",
+  "pk": 101,
+  "fields": {
+    "scholarship": 19,
+    "document_name": "Proof of identity",
+    "description": "Submit through the official Vidyasaarathi portal.",
+    "is_mandatory": true
+  }
+},
+{
+  "model": "scholarships.requireddocument",
+  "pk": 102,
+  "fields": {
+    "scholarship": 19,
+    "document_name": "Class 12 marksheet",
+    "description": "Submit through the official Vidyasaarathi portal.",
+    "is_mandatory": true
+  }
+},
+{
+  "model": "scholarships.requireddocument",
+  "pk": 103,
+  "fields": {
+    "scholarship": 19,
+    "document_name": "Previous academic marksheets",
+    "description": "Submit through the official Vidyasaarathi portal.",
+    "is_mandatory": true
+  }
+},
+{
+  "model": "scholarships.requireddocument",
+  "pk": 104,
+  "fields": {
+    "scholarship": 19,
+    "document_name": "Admission confirmation letter",
+    "description": "Submit through the official Vidyasaarathi portal.",
+    "is_mandatory": true
+  }
+},
+{
+  "model": "scholarships.requireddocument",
+  "pk": 105,
+  "fields": {
+    "scholarship": 19,
+    "document_name": "Previous year passing marksheet",
+    "description": "Submit through the official Vidyasaarathi portal.",
+    "is_mandatory": true
+  }
+},
+{
+  "model": "scholarships.requireddocument",
+  "pk": 106,
+  "fields": {
+    "scholarship": 19,
+    "document_name": "Student bank passbook",
+    "description": "Submit through the official Vidyasaarathi portal.",
+    "is_mandatory": true
+  }
+},
+{
+  "model": "scholarships.requireddocument",
+  "pk": 107,
+  "fields": {
+    "scholarship": 19,
+    "document_name": "College fee receipts",
+    "description": "Submit through the official Vidyasaarathi portal.",
+    "is_mandatory": true
+  }
+},
+{
+  "model": "scholarships.requireddocument",
+  "pk": 108,
+  "fields": {
+    "scholarship": 19,
+    "document_name": "Latest income certificate",
+    "description": "Submit through the official Vidyasaarathi portal.",
+    "is_mandatory": true
+  }
+},
+{
+  "model": "scholarships.requireddocument",
+  "pk": 109,
+  "fields": {
+    "scholarship": 19,
+    "document_name": "Bonafide certificate",
+    "description": "Submit through the official Vidyasaarathi portal.",
+    "is_mandatory": true
   }
 }
 ]

@@ -14,6 +14,7 @@ from accounts.permissions import is_scholarspot_admin
 from scholarships.models import Scholarship, ScholarshipVerification
 
 ALLOWED_DATABASES = {"scholarspot_submission", "scholarspot_restorecheck"}
+ALLOWED_SOURCE_HOSTS = {"scholarships.gov.in", "www.vidyasaarathi.co.in"}
 
 
 def check_database():
@@ -47,8 +48,8 @@ def restore_metadata(path, admin):
             raise ValueError("Unexpected historical verification status.")
         url = row.get("source_url") or ""
         parsed = urlsplit(url)
-        if parsed.scheme != "https" or parsed.hostname != "scholarships.gov.in":
-            raise ValueError(f"Scholarship {pk} needs an official NSP source URL review.")
+        if parsed.scheme != "https" or parsed.hostname not in ALLOWED_SOURCE_HOSTS:
+            raise ValueError(f"Scholarship {pk} needs a trusted official source URL review.")
 
     created = 0
     with transaction.atomic():

@@ -1,0 +1,324 @@
+
+.recommended-page {
+  min-height: 100vh;
+  background: #f5f7fa;
+  padding: 24px 22px 40px;
+}
+
+.recommended-content {
+  width: 100%;
+  max-width: 1250px;
+  margin: 0 auto;
+}
+
+.recommended-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 35px;
+}
+
+.recommended-heading h1 {
+  color: #193c59;
+  font-size: 29px;
+  font-weight: 600;
+  margin: 0 0 13px;
+}
+
+.recommended-heading p {
+  color: #718096;
+  font-size: 15px;
+  margin: 0;
+}
+
+.refresh-recommendations {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: #fff;
+  color: #24577d;
+  border: 1px solid #dce5ed;
+  padding: 10px 16px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.recommended-list {
+  display: flex;
+  flex-direction: column;
+  gap: 17px;
+}
+
+.recommended-card {
+  min-height: 205px;
+  width: 100%;
+  box-sizing: border-box;
+  background: #fff;
+  border: 1px solid #e5e9ed;
+  border-radius: 17px;
+  padding: 25px 38px;
+  display: grid;
+  grid-template-columns: 55px 60px minmax(0, 1fr) 110px;
+  align-items: start;
+  column-gap: 24px;
+  box-shadow: 0 2px 8px rgba(25, 50, 70, 0.025);
+}
+
+.scholarship-rank {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-top: 4px;
+}
+
+.scholarship-rank strong {
+  color: #193c59;
+  font-size: 23px;
+  font-weight: 700;
+}
+
+.scholarship-rank span {
+  color: #9aa4ae;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  margin-top: 3px;
+}
+
+.scholarship-initial {
+  width: 60px;
+  height: 60px;
+  border-radius: 14px;
+  background: #3675bc;
+  color: #fff;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.recommended-card:nth-child(3n + 2) .scholarship-initial {
+  background: #299b91;
+}
+
+.recommended-card:nth-child(3n) .scholarship-initial {
+  background: #7955b7;
+}
+
+.recommended-details {
+  min-width: 0;
+}
+
+.match-status {
+  display: inline-block;
+  padding: 5px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+
+.match-status.fully-matched {
+  color: #207b5a;
+  background: #e7f5ee;
+}
+
+.match-status.partially-matched {
+  color: #326a9f;
+  background: #eaf2fa;
+}
+
+.match-status.potential-match {
+  color: #a36a17;
+  background: #fff4dc;
+}
+
+.recommended-details h3 {
+  color: #263f56;
+  font-size: 18px;
+  font-weight: 500;
+  margin: 0 0 7px;
+}
+
+.scholarship-organization {
+  color: #7c8791;
+  font-size: 12px;
+  margin: 0 0 18px;
+}
+
+.scholarship-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 48px;
+}
+
+.scholarship-meta div {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.scholarship-meta strong {
+  color: #394b5d;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.scholarship-meta span {
+  color: #8a949d;
+  font-size: 11px;
+}
+
+.match-ring-wrapper {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+}
+
+.match-ring {
+  width: 100px;
+  height: 100px;
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  padding: 7px;
+  box-sizing: border-box;
+}
+
+.match-ring-inner {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background: #fff;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+.match-ring-inner strong {
+  color: #269b70;
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.match-ring-inner span {
+  color: #7c8791;
+  font-size: 9px;
+  margin-top: 2px;
+}
+
+.recommend-save-btn {
+  margin-top: 16px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: transparent;
+  color: #326a9f;
+  border: none;
+  padding: 0;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.recommend-save-btn:hover {
+  color: #174c78;
+}
+
+.recommend-loading,
+.no-results {
+  text-align: center;
+  padding: 50px 20px;
+  color: #718096;
+}
+
+.recommend-error {
+  color: #bd3b3b;
+  background: #fff0f0;
+  border-radius: 8px;
+  padding: 12px 16px;
+  margin-bottom: 18px;
+}
+
+@media (max-width: 760px) {
+  .recommended-page {
+    padding: 20px 14px;
+  }
+
+  .recommended-heading {
+    align-items: flex-start;
+  }
+
+  .recommended-heading h1 {
+    font-size: 23px;
+  }
+
+  .recommended-card {
+    grid-template-columns: 38px 48px minmax(0, 1fr);
+    gap: 13px;
+    padding: 20px 16px;
+  }
+
+  .scholarship-initial {
+    width: 48px;
+    height: 48px;
+  }
+
+  .match-ring-wrapper {
+    grid-column: 3;
+    justify-content: flex-start;
+    margin-top: 15px;
+  }
+
+  .match-ring {
+    width: 75px;
+    height: 75px;
+    padding: 6px;
+  }
+
+  .match-ring-inner strong {
+    font-size: 16px;
+  }
+
+  .scholarship-meta {
+    gap: 20px;
+  }
+}
+
+@media (max-width: 480px) {
+  .recommended-heading {
+    flex-direction: column;
+  }
+
+  .recommended-heading p {
+    line-height: 1.5;
+  }
+
+  .recommended-card {
+    grid-template-columns: 32px 42px minmax(0, 1fr);
+    gap: 10px;
+    padding: 17px 12px;
+  }
+
+  .scholarship-initial {
+    width: 42px;
+    height: 42px;
+  }
+
+  .scholarship-rank strong {
+    font-size: 19px;
+  }
+
+  .recommended-details h3 {
+    font-size: 15px;
+  }
+
+  .scholarship-meta {
+    gap: 15px;
+  }
+}

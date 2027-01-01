@@ -1,27 +1,34 @@
+# Environment variables
+.env
+.env.*
+!.env.example
 
-# python
+# Python
 __pycache__/
 *.py[cod]
+*.pyo
 venv/
 .venv/
 env/
+.pytest_cache/
+.coverage
+htmlcov/
 
-# django
+# Django
 *.sqlite3
 media/
 staticfiles/
 
-# react
+# Node & React
 node_modules/
 dist/
+build/
 
-# environment variables
-.env
-.env.*
-
-# vscode
+# IDE & System files
 .vscode/
-
-# system files
+.idea/
 .DS_Store
 Thumbs.db
+
+# Logs
+*.log

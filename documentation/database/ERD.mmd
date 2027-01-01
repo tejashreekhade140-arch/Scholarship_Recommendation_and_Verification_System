@@ -1,0 +1,65 @@
+erDiagram
+    USER ||..o| STUDENT_PROFILE : has
+    USER ||..o| PASSWORD_RESET_OTP : reset_record
+    USER ||..o{ SCHOLARSHIP_VERIFICATION : records
+    SCHOLARSHIP ||..o{ SCHOLARSHIP_VERIFICATION : has_history
+    SCHOLARSHIP ||..o{ ELIGIBILITY_CRITERIA : defines
+    SCHOLARSHIP ||..o{ REQUIRED_DOCUMENT : requires
+    STUDENT_PROFILE ||..o{ RECOMMENDATION : receives
+    SCHOLARSHIP ||..o{ RECOMMENDATION : recommended_in
+    STUDENT_PROFILE ||..o{ ELIGIBILITY_ANALYSIS : has_analysis
+    SCHOLARSHIP ||..o{ ELIGIBILITY_ANALYSIS : evaluated_in
+    ELIGIBILITY_CRITERIA ||..o{ ELIGIBILITY_ANALYSIS : evaluates
+    STUDENT_PROFILE ||..o{ DEADLINE_REMINDER : receives_reminder
+    SCHOLARSHIP ||..o{ DEADLINE_REMINDER : has_reminders
+    USER o|..o{ PENDING_SCHOLARSHIP : reviews
+    SCHOLARSHIP o|..o{ PENDING_SCHOLARSHIP : result_of_import
+    USER {
+        int user_id PK
+        varchar email UK
+    }
+    STUDENT_PROFILE {
+        int student_id PK
+        int user_id FK, UK
+    }
+    SCHOLARSHIP {
+        int scholarship_id PK
+    }
+    SCHOLARSHIP_VERIFICATION {
+        int verification_id PK
+        int scholarship_id FK
+        int user_id FK
+    }
+    RECOMMENDATION {
+        int recommend_id PK
+        int student_id FK
+        int scholarship_id FK
+    }
+    ELIGIBILITY_ANALYSIS {
+        int check_id PK
+        int student_id FK
+        int scholarship_id FK
+        int criteria_id FK
+    }
+    DEADLINE_REMINDER {
+        int reminder_id PK
+        int student_id FK
+        int scholarship_id FK
+    }
+    ELIGIBILITY_CRITERIA {
+        int criteria_id PK
+        int scholarship_id FK
+    }
+    REQUIRED_DOCUMENT {
+        int required_doc_id PK
+        int scholarship_id FK
+    }
+    PASSWORD_RESET_OTP {
+        bigint id PK
+        int user_id FK, UK
+    }
+    PENDING_SCHOLARSHIP {
+        int pending_id PK
+        int reviewed_by_id FK
+        int approved_scholarship_id FK
+    }

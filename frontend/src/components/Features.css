@@ -1,0 +1,145 @@
+
+.features-section {
+  width: 100%;
+  padding: 80px 28px;
+  box-sizing: border-box;
+  background: #ffffff;
+}
+
+/* Section Heading */
+
+.section-heading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  margin-bottom: 64px;
+}
+
+.section-heading span {
+  color: #477eb8;
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: 2.5px;
+  margin-bottom: 26px;
+}
+
+.section-heading h2 {
+  color: #193d5b;
+  font-size: 48px;
+  font-weight: 400;
+  margin: 0 0 20px;
+}
+
+.section-heading p {
+  color: #78838e;
+  font-size: 19px;
+  margin: 0;
+  line-height: 1.6;
+}
+
+/* Feature Cards */
+
+.features-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 28px;
+}
+
+.feature-card {
+  border: 1px solid #e5e7eb;
+  border-radius: 20px;
+  padding: 38px;
+  background: #ffffff;
+  box-sizing: border-box;
+  min-height: 300px;
+}
+
+.feature-icon {
+  width: 64px;
+  height: 64px;
+  border-radius: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 30px;
+}
+
+.feature-icon svg {
+  width: 26px;
+  height: 26px;
+}
+
+.feature-icon.blue {
+  background: #edf4fd;
+  color: #4385c5;
+}
+
+.feature-icon.green {
+  background: #e8f7f3;
+  color: #36a998;
+}
+
+.feature-icon.yellow {
+  background: #fff6df;
+  color: #c39737;
+}
+
+.feature-card h3 {
+  color: #24445f;
+  font-size: 22px;
+  font-weight: 400;
+  margin: 0 0 16px;
+}
+
+.feature-card p {
+  color: #78838e;
+  font-size: 17px;
+  line-height: 1.65;
+  margin: 0;
+}
+
+/* Tablet Responsive */
+
+@media (max-width: 900px) {
+  .features-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .section-heading h2 {
+    font-size: 40px;
+  }
+}
+
+/* Mobile Responsive */
+
+@media (max-width: 600px) {
+  .features-section {
+    padding: 55px 20px;
+  }
+
+  .features-grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .section-heading {
+    margin-bottom: 40px;
+  }
+
+  .section-heading span {
+    font-size: 14px;
+  }
+
+  .section-heading h2 {
+    font-size: 30px;
+  }
+
+  .section-heading p {
+    font-size: 16px;
+  }
+
+  .feature-card {
+    padding: 28px;
+  }
+}

@@ -119,3 +119,4 @@ Refer to `.env.example` for the required environment variables.
 ## Project Status
 
 Under Development.
+

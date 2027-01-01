@@ -1,0 +1,407 @@
+
+.manage-scholarships {
+  width: 100%;
+  max-width: 1500px;
+  margin: 0 auto;
+}
+
+/* Page heading */
+
+.scholarships-page-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  margin-bottom: 28px;
+}
+
+.scholarships-page-heading h1 {
+  color: #26364a;
+  font-size: 28px;
+  margin-bottom: 8px;
+}
+
+.scholarships-page-heading p {
+  color: #8490a0;
+  font-size: 14px;
+}
+
+.add-scholarship-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  padding: 12px 18px;
+  background: #2874b8;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.add-scholarship-btn:hover {
+  background: #1e619e;
+}
+
+/* Statistics */
+
+.scholarship-stats-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px;
+  margin-bottom: 25px;
+}
+
+.scholarship-stat-card {
+  background: white;
+  border: 1px solid #e9edf3;
+  border-radius: 11px;
+  padding: 20px;
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.scholarship-stat-icon {
+  width: 46px;
+  height: 46px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.scholarship-stat-icon.blue {
+  background: #e8f2ff;
+  color: #2874b8;
+}
+
+.scholarship-stat-icon.green {
+  background: #e5f7ed;
+  color: #24965d;
+}
+
+.scholarship-stat-icon.orange {
+  background: #fff3df;
+  color: #d58b26;
+}
+
+.scholarship-stat-icon.red {
+  background: #fff0f0;
+  color: #dc5555;
+}
+
+.scholarship-stat-card p {
+  color: #8290a0;
+  font-size: 13px;
+  margin-bottom: 7px;
+}
+
+.scholarship-stat-card h2 {
+  color: #26364a;
+  font-size: 25px;
+}
+
+/* Main table card */
+
+.scholarship-management-card {
+  background: white;
+  border: 1px solid #e9edf3;
+  border-radius: 12px;
+  padding: 23px;
+}
+
+.scholarship-table-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  margin-bottom: 23px;
+}
+
+.scholarship-table-heading h2 {
+  font-size: 18px;
+  color: #26364a;
+  margin-bottom: 6px;
+}
+
+.scholarship-table-heading p {
+  font-size: 13px;
+  color: #929baa;
+}
+
+.scholarship-record-count {
+  background: #eaf3fc;
+  color: #2874b8;
+  padding: 7px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+/* Search and filters */
+
+.scholarship-filters {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  margin-bottom: 22px;
+}
+
+.scholarship-search {
+  flex: 1;
+  min-width: 180px;
+  height: 43px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 13px;
+  border: 1px solid #e1e6ed;
+  border-radius: 8px;
+  color: #929baa;
+}
+
+.scholarship-search input {
+  width: 100%;
+  border: none;
+  outline: none;
+  font-size: 13px;
+  color: #35465a;
+  background: transparent;
+}
+
+.scholarship-search input::placeholder {
+  color: #a0a9b5;
+}
+
+.scholarship-filters select {
+  height: 43px;
+  min-width: 145px;
+  padding: 0 12px;
+  border: 1px solid #e1e6ed;
+  border-radius: 8px;
+  background: white;
+  color: #526174;
+  font-size: 13px;
+  outline: none;
+  cursor: pointer;
+}
+
+/* Table */
+
+.scholarship-table-wrapper {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.scholarship-management-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.scholarship-management-table th {
+  background: #f7f9fc;
+  color: #8792a1;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 15px 12px;
+  white-space: nowrap;
+}
+
+.scholarship-management-table td {
+  padding: 16px 12px;
+  border-bottom: 1px solid #eef1f5;
+  color: #64748b;
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.scholarship-management-table tbody tr:hover {
+  background: #fafcff;
+}
+
+.scholarship-management-table .scholarship-name-cell {
+  color: #26364a;
+  font-weight: 600;
+}
+
+/* Status */
+
+.scholarship-status {
+  padding: 6px 10px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.scholarship-status.active {
+  background: #e5f7ed;
+  color: #24965d;
+}
+
+.scholarship-status.pending {
+  background: #fff3df;
+  color: #d58b26;
+}
+
+.scholarship-status.expired {
+  background: #fff0f0;
+  color: #dc5555;
+}
+
+/* Action buttons */
+
+.scholarship-action-buttons {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.scholarship-action-buttons button {
+  width: 31px;
+  height: 31px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  border-radius: 6px;
+  background: #f0f5fa;
+  color: #2874b8;
+  cursor: pointer;
+}
+
+.scholarship-action-buttons button:hover {
+  background: #e1edfa;
+}
+
+.scholarship-action-buttons button.delete-scholarship-btn {
+  background: #fff0f0;
+  color: #dc5555;
+}
+
+.no-scholarships {
+  text-align: center;
+  padding: 35px !important;
+  color: #929baa !important;
+}
+
+/* View modal */
+
+.scholarship-modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  background: rgba(20, 30, 45, 0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.scholarship-view-modal {
+  width: 100%;
+  max-width: 520px;
+  background: white;
+  border-radius: 13px;
+  padding: 25px;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.15);
+}
+
+.scholarship-modal-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 25px;
+}
+
+.scholarship-modal-heading h2 {
+  color: #26364a;
+  font-size: 19px;
+}
+
+.scholarship-modal-heading button {
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  color: #64748b;
+}
+
+.scholarship-view-modal h3 {
+  color: #2874b8;
+  font-size: 17px;
+  margin-bottom: 10px;
+}
+
+.scholarship-view-modal > p {
+  color: #8490a0;
+  font-size: 13px;
+  line-height: 1.6;
+  margin-bottom: 20px;
+}
+
+.scholarship-modal-details {
+  display: grid;
+  gap: 13px;
+  padding: 18px;
+  background: #f7f9fc;
+  border-radius: 9px;
+}
+
+.scholarship-modal-details p {
+  font-size: 13px;
+  color: #64748b;
+}
+
+.scholarship-modal-details strong {
+  color: #35465a;
+}
+
+.scholarship-modal-close-btn {
+  margin-top: 20px;
+  width: 100%;
+  padding: 11px;
+  background: #2874b8;
+  color: white;
+  border: none;
+  border-radius: 7px;
+  cursor: pointer;
+}
+
+/* Responsive */
+
+@media (max-width: 1100px) {
+  .scholarship-stats-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 700px) {
+  .scholarships-page-heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .scholarship-filters {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .scholarship-filters select {
+    width: 100%;
+  }
+}
+
+@media (max-width: 480px) {
+  .scholarship-stats-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .scholarship-management-card {
+    padding: 15px;
+  }
+}

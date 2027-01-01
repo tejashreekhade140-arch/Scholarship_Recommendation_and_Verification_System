@@ -1,0 +1,153 @@
+
+.student-navbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  gap: 20px;
+}
+
+/* Sidebar menu button */
+.student-menu-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+}
+
+/* Right side profile */
+.student-navbar-right {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  flex-shrink: 0;
+}
+
+/* Student profile */
+.student-navbar-profile {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+}
+
+/* Student avatar */
+.student-navbar-avatar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: #e0e7ff;
+  color: #3730a3;
+  font-weight: 600;
+}
+
+/* Student name and role */
+.student-navbar-user {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.student-navbar-user strong {
+  font-size: 14px;
+  color: #1e293b;
+}
+
+.student-navbar-user span {
+  font-size: 12px;
+  color: #64748b;
+}
+.student-navbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  gap: 20px;
+}
+
+.student-navbar-profile {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+}
+
+.student-navbar-avatar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: #e0e7ff;
+  color: #3730a3;
+  font-weight: 600;
+}
+
+.student-navbar-user {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.student-navbar-user strong {
+  font-size: 14px;
+  color: #1e293b;
+}
+
+.student-navbar-user span {
+  font-size: 12px;
+  color: #64748b;
+}
+
+.student-profile-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-left: auto;
+  border: none;
+  background: transparent;
+  color: #475569;
+  cursor: pointer;
+}
+
+.student-navbar {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  width: 100%;
+}
+
+.student-navbar-right {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 12px;
+}
+
+.student-navbar-profile {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.student-profile-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  padding: 10px;
+  color: inherit;
+}
+
+.student-profile-toggle:hover {
+  color: #3478b9;
+}

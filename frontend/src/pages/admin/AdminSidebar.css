@@ -1,0 +1,126 @@
+
+.admin-sidebar {
+  width: 260px;
+  height: 100vh;
+  position: fixed;
+  top: 0;
+  left: 0;
+  background: #ffffff;
+  border-right: 1px solid #e8edf3;
+  display: flex;
+  flex-direction: column;
+  z-index: 1000;
+  transition: transform 0.3s ease;
+}
+
+.admin-sidebar-header {
+  height: 85px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 25px;
+  border-bottom: 1px solid #eef1f5;
+}
+
+.admin-sidebar-header h2 {
+  font-size: 23px;
+  color: #2874b8;
+  font-weight: 700;
+}
+
+.admin-sidebar-label {
+  padding: 28px 25px 12px;
+  font-size: 11px;
+  font-weight: 700;
+  color: #929baa;
+  letter-spacing: 1.2px;
+}
+
+.admin-sidebar-menu {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 0 15px;
+}
+
+.admin-sidebar-link {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  padding: 13px 15px;
+  text-decoration: none;
+  color: #64748b;
+  font-size: 14px;
+  font-weight: 500;
+  border-radius: 8px;
+  transition: all 0.2s ease;
+}
+
+.admin-sidebar-link:hover {
+  background: #f0f6fc;
+  color: #2874b8;
+}
+
+.admin-sidebar-link.active {
+  background: #eaf3fc;
+  color: #2874b8;
+  font-weight: 600;
+}
+
+.admin-sidebar-bottom {
+  margin-top: auto;
+  padding: 20px 15px;
+  border-top: 1px solid #eef1f5;
+}
+
+.admin-sidebar-logout {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  padding: 13px 15px;
+  border: none;
+  background: transparent;
+  color: #dc5555;
+  font-size: 14px;
+  cursor: pointer;
+  border-radius: 8px;
+}
+
+.admin-sidebar-logout:hover {
+  background: #fff1f1;
+}
+
+.admin-sidebar-close {
+  display: none;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  color: #475569;
+}
+
+.admin-sidebar-overlay {
+  display: none;
+}
+
+@media (max-width: 768px) {
+  .admin-sidebar {
+    transform: translateX(-100%);
+  }
+
+  .admin-sidebar.admin-sidebar-open {
+    transform: translateX(0);
+  }
+
+  .admin-sidebar-close {
+    display: block;
+  }
+
+  .admin-sidebar-overlay {
+    display: block;
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.35);
+    z-index: 999;
+  }
+}

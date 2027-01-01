@@ -1,0 +1,313 @@
+
+.reminders-page {
+  width: 100%;
+  min-height: 100%;
+  padding: 40px 36px;
+  box-sizing: border-box;
+  background: #f8faf9;
+}
+
+/* Heading */
+
+.reminders-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 32px;
+}
+
+.reminders-eyebrow {
+  display: block;
+  color: #27846c;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  margin-bottom: 12px;
+}
+
+.reminders-header h1 {
+  color: #263548;
+  font-size: 35px;
+  font-weight: 700;
+  margin: 0 0 8px;
+}
+
+.reminders-header p {
+  color: #82909a;
+  font-size: 16px;
+  margin: 0;
+}
+
+.reminders-header-icon {
+  width: 60px;
+  height: 60px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #27846c;
+  background: #e9f5ef;
+  border-radius: 14px;
+}
+
+/* Total reminders */
+
+.reminders-summary {
+  width: 264px;
+  min-height: 106px;
+  display: flex;
+  align-items: center;
+  gap: 17px;
+  padding: 20px;
+  margin-bottom: 28px;
+  background: #fff;
+  border: 1px solid #e8eeeb;
+  border-radius: 15px;
+  box-sizing: border-box;
+}
+
+.reminders-summary-icon {
+  width: 54px;
+  height: 54px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #27846c;
+  background: #e9f5ef;
+  border-radius: 12px;
+}
+
+.reminders-summary h2 {
+  margin: 0;
+  color: #263548;
+  font-size: 30px;
+}
+
+.reminders-summary p {
+  margin: 5px 0 0;
+  color: #82909a;
+  font-size: 14px;
+}
+
+/* Reminder list */
+
+.reminders-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* Main reminder card */
+
+.reminder-card {
+  width: 100%;
+  min-height: 190px;
+  display: flex;
+  align-items: flex-start;
+  gap: 19px;
+  padding: 23px 25px;
+  background: #fff;
+  border: 1px solid #e7ece9;
+  border-radius: 15px;
+  box-sizing: border-box;
+}
+
+.reminder-card-icon {
+  width: 56px;
+  height: 56px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #27846c;
+  background: #e9f5ef;
+  border-radius: 13px;
+}
+
+.reminder-card-content {
+  flex: 1;
+  min-width: 0;
+}
+
+/* Title and status */
+
+.reminder-card-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 15px;
+  margin-bottom: 19px;
+}
+
+.reminder-title-group {
+  flex: 1;
+  min-width: 0;
+}
+
+.reminder-title-group h3 {
+  margin: 2px 0 7px;
+  color: #263548;
+  font-size: 19px;
+  font-weight: 650;
+  line-height: 1.4;
+}
+
+.reminder-title-group p {
+  margin: 0;
+  color: #84909a;
+  font-size: 13px;
+}
+
+/* Status */
+
+.reminder-status {
+  flex-shrink: 0;
+  padding: 7px 16px;
+  color: #99804b;
+  background: #fff5dc;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.reminder-status.sent {
+  color: #27845b;
+  background: #e8f5ed;
+}
+
+.reminder-status.failed {
+  color: #c34d45;
+  background: #fff0ef;
+}
+
+/* Date and deadline */
+
+.reminder-details {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 28px;
+  margin-bottom: 13px;
+}
+
+.reminder-details span {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #87919a;
+  font-size: 14px;
+}
+
+.reminder-details svg {
+  flex-shrink: 0;
+  color: #87919a;
+}
+
+/* Reminder timing */
+
+.reminder-extra {
+  color: #87919a;
+  font-size: 14px;
+  line-height: 1.5;
+  margin: 10px 0;
+}
+
+/* Description */
+
+.reminder-message {
+  color: #87919a;
+  font-size: 14px;
+  line-height: 1.5;
+  margin: 10px 0 0;
+  overflow-wrap: anywhere;
+}
+
+/* Loading / Empty / Error */
+
+.reminders-message,
+.reminders-empty {
+  padding: 30px;
+  text-align: center;
+  color: #82909a;
+  background: #fff;
+  border: 1px solid #e7ece9;
+  border-radius: 13px;
+}
+
+.reminders-error button {
+  padding: 8px 15px;
+  color: white;
+  background: #27846c;
+  border: 0;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.reminders-spinner {
+  animation: reminderSpin 1s linear infinite;
+}
+
+@keyframes reminderSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Responsive */
+
+@media (max-width: 768px) {
+
+  .reminders-page {
+    padding: 25px 16px;
+  }
+
+  .reminders-header h1 {
+    font-size: 27px;
+  }
+
+  .reminders-summary {
+    width: 100%;
+  }
+
+  .reminder-card {
+    padding: 18px 14px;
+    gap: 12px;
+  }
+
+  .reminder-card-top {
+    flex-direction: column;
+    margin-bottom: 15px;
+  }
+
+  .reminder-title-group h3 {
+    font-size: 16px;
+  }
+
+  .reminder-details {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+}
+
+@media (max-width: 480px) {
+
+  .reminders-header h1 {
+    font-size: 24px;
+  }
+
+  .reminders-header-icon {
+    width: 45px;
+    height: 45px;
+  }
+
+  .reminder-card-icon {
+    width: 40px;
+    height: 40px;
+  }
+
+  .reminder-title-group h3 {
+    font-size: 15px;
+  }
+
+}
